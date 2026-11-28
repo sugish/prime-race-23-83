@@ -6,6 +6,12 @@ Each of the forms $u^2+uv+6v^2$ and $u^2+uv+21v^2$ represents one sixth of all p
 
 **Assuming the generalized Riemann hypothesis (GRH) for four specified $L$-functions, the answer is yes on a logarithmic time scale.** For all sufficiently large $X$, the second form has spent more of the interval from 2 to $X$ above one sixth, by over **0.45 percentage points**. The comparison requires no assumption of linear independence among the imaginary parts of the zeros.
 
+## How the project began
+
+Could tools from a Lean proof of GRH for Dirichlet $L$-functions help answer a question about primes represented by quadratic forms? We started with the compact edition of `lsernau/grh-lean`. In an exploratory Lean file, we specialized its zero-location theorem to the quadratic characters modulo 23 and 83. We also explored a Landau lemma that, under suitable hypotheses, shows that a deviation can exceed a given bound at arbitrarily late times. [Upstream zero-location theorem](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L10) · [Landau lemma](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L88)
+
+The question here is how *often* each form leads. To compare those frequencies, we assume GRH for all four $L$-functions, check the finite relations among zeros needed in the calculation, and bound the remaining oscillations in mean square. [Derivation of the density bounds](VERIFICATION.md)
+
 ## The comparison
 
 For $D=-23,-83$, let $A_D(x)$ count the primes at most $x$ represented by the corresponding form in the table, with $u,v\in\mathbb Z$. Count a prime once even if it has several representations. A form leads when $6A_D(x)>\pi(x)$, with ties excluded. Its cumulative lead proportion on a logarithmic scale is
