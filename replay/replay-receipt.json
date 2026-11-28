@@ -1,0 +1,77 @@
+{
+  "checked_at_utc": "2026-11-28T09:27:33+00:00",
+  "system": "Windows",
+  "source_archive_sha256": "a10cb72128b5ae109b5cbb26871c47b22f7de3be8e03b9e1de91d92aa8c4cba3",
+  "public_manifest_sha256": "4c13a59980db20de2870e5b938dbb6269f68517eafa2af95d7c2b8c0d03421f4",
+  "bulk_sha256": "1dc80308086627255f8444a42aa5769da4479730c2675d0d2294f48f815f1c68",
+  "original_research_members_checked_against_local_files": 65,
+  "results": {
+    "standard": {
+      "command": "python -I -B verify.py",
+      "python": "3.11.16",
+      "numerical_packages_installed": {},
+      "exit_code": 0,
+      "saved_output_sha256": "d01bb2dd42b98a0b17bdd440be2076c82e2debbd61ca4efaf9fd5a2b24838da9",
+      "result": {
+        "input_route": "saved cut at 5000",
+        "strict_separator": "1/25",
+        "upper23": "3999721/100000000",
+        "lower83": "252037/6250000",
+        "gap_percentage_points": "32871/1000000",
+        "population5000_10000": {
+          "chi": 9140,
+          "f": 14762
+        },
+        "variance5000_10000_upper": "18783682391134964533113356482523/250000000000000000000000000000000000",
+        "variance_above10000_upper": [
+          "51154624284463/500000000000000000",
+          "27969553499879/250000000000000000"
+        ],
+        "negative_controls": [
+          "threshold_atom",
+          "grouped_multiplicity",
+          "shifted_constant"
+        ]
+      }
+    },
+    "sparse": {
+      "command": "python -I -B verify.py --sparse",
+      "python": "3.13.15",
+      "numerical_packages_installed": {
+        "numpy": "2.5.5",
+        "python-flint": "0.9.0"
+      },
+      "exit_code": 0,
+      "saved_output_sha256": "00ebbda8c7be8c359b63c0f2edfd0820b603a4323083eb39bd7f497ff25f7d74",
+      "result": {
+        "input_route": "fixed sparse polynomial",
+        "strict_separator": "1/25",
+        "upper23": "3999721/100000000",
+        "lower83": "125161/3125000",
+        "gap_percentage_points": "5431/1000000",
+        "population5000_10000": {
+          "chi": 9140,
+          "f": 14762
+        },
+        "variance5000_10000_upper": "18783682391134964533113356482523/250000000000000000000000000000000000",
+        "variance_above10000_upper": [
+          "51154624284463/500000000000000000",
+          "27969553499879/250000000000000000"
+        ],
+        "negative_controls": [
+          "threshold_atom",
+          "grouped_multiplicity",
+          "shifted_constant"
+        ]
+      }
+    }
+  },
+  "source_to_public_check": {
+    "members_compared": 67,
+    "byte_identical": 61,
+    "portable_path_changes": 4,
+    "hash_only_changes": 2,
+    "json_leaf_comparison": "All JSON scalar values agree except the one historical variance_file pathname and rewritten SHA-256 references.",
+    "privacy_scan": "No local user or computer identifier, drive-root path, home-directory or prior workspace path, email address, or tested credential pattern was found in the inspected public payloads."
+  }
+}

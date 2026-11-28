@@ -1,0 +1,8 @@
+# Hashes cover the exact bytes, including line endings of historical logs.
+/evidence/** -text
+/bulk-data.zip binary
+/origin.json -text
+/*.py -text
+/*.md -text
+/replay-receipt.json -text
+/SHA256SUMS -text

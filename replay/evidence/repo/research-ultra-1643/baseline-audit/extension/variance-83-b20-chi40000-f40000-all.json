@@ -1,0 +1,25 @@
+{
+  "D": -83,
+  "height": 10000,
+  "status": "certified",
+  "bandwidth": 20,
+  "pair_upper_cutoff": 40000,
+  "selected_pairs": 12792081225,
+  "positive_pair_gain_lower": "51450892455482852657431506282093/1000000000000000000000000000000000000",
+  "prime_detector_upper": "46528264599523036323308903950825621/284874375377958912000000000000000000000",
+  "variance_upper": "0.000111878169829573013263",
+  "exact_rational_upper": "15562120971010166023145853060716153859484357733/139098816102519000000000000000000000000000000000000",
+  "root_tables_sha256": {
+    "research-ultra-1643/height/extension/certified83-chi-40000.json": "241547ffb5d7bb78c110d9ba6fcb73199f7f7ff7acf418a20b377a339a867137",
+    "research-ultra-1643/height/extension/certified83-f-40000.json": "02ede79737b2b6c0f470e3e2251dd11f6cd875bd078e967f4be4d8dc07027564"
+  },
+  "signed_prime_evidence": [
+    "d 83 tail mass [0.00087724341238 +/- 8.22e-15] log-moment upper [0.0009778685008932 +/- 2.01e-17] head approximation err [1.98465e-10 +/- 4.54e-16]",
+    "83 20.0 prime correction [0.00050 +/- 5.61e-6] high variance upper [0.0001639978197006 +/- 2.28e-17]"
+  ],
+  "input_sha256": {
+    "research-ultra-1643/baseline-audit/extension/signed-B20-83.log": "fab578c38640db716e38f3495c8f75bf181520f919abf96ccb75062b73a7e1cf",
+    "research-ultra-1643/baseline-audit/extension/all-pairs-83-h40000-direct300-split8.json": "1b0c2189b55de3f1b2363b80ea4b3fee1a4521c7b904c88cb8331664c50688d0",
+    "research-ultra-1643/baseline-audit/extension/tail_cert.py": "a455d88778ad48ac01673dc80b57720b5c72d8b72cf14152b5a2ed3948e69787"
+  }
+}

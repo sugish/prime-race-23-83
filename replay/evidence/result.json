@@ -1,0 +1,21 @@
+{
+  "input_route": "saved cut at 5000",
+  "strict_separator": "1/25",
+  "upper23": "3999721/100000000",
+  "lower83": "252037/6250000",
+  "gap_percentage_points": "32871/1000000",
+  "population5000_10000": {
+    "chi": 9140,
+    "f": 14762
+  },
+  "variance5000_10000_upper": "18783682391134964533113356482523/250000000000000000000000000000000000",
+  "variance_above10000_upper": [
+    "51154624284463/500000000000000000",
+    "27969553499879/250000000000000000"
+  ],
+  "negative_controls": [
+    "threshold_atom",
+    "grouped_multiplicity",
+    "shifted_constant"
+  ]
+}

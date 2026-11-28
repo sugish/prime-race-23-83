@@ -1,0 +1,27 @@
+name: Check prime counts, numerical evidence and Lean endpoints
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 -I -B verify.py
+      - run: python3 -I -B replay/verify.py
+  lean-endpoints:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install elan 4.4.0
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSLo elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.4.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2  elan.tar.gz" | sha256sum -c -
+          tar -xzf elan.tar.gz
+          ./elan-init -y --no-modify-path --default-toolchain none
+      - name: Check both endpoint proofs with the pinned toolchain
+        working-directory: lean
+        run: |
+          "$HOME/.elan/bin/lean" FinalOrder26.lean
+          "$HOME/.elan/bin/lean" SelectedOrder.lean

@@ -1,0 +1,44 @@
+{
+  "D": -83,
+  "height": 10000,
+  "status": "certified",
+  "variance_upper": "0.000111878213999516",
+  "bandwidth": 20,
+  "pair_upper_cutoff": 40000,
+  "selected_pairs": 12792081225,
+  "positive_pair_gain_lower": "0.000051450859346054226",
+  "prime_detector_upper": "46528267750380110407353817143376021/284874375377958912000000000000000000000",
+  "detector_evidence": [
+    {
+      "path": "research-ultra-1643/parent/extension/b20-primary-83.log",
+      "records": [
+        "d 83 tail mass [0.00087724341238 +/- 8.22e-15] log-moment upper [0.0009778685008932 +/- 2.01e-17] head approximation err [1.98465e-10 +/- 4.54e-16]",
+        "83 20.0 prime correction [0.00050 +/- 5.61e-6] high variance upper [0.0001639978307611 +/- 3.70e-17]"
+      ]
+    },
+    {
+      "path": "research-ultra-1643/baseline-audit/extension/signed-B20-83.log",
+      "records": [
+        "d 83 tail mass [0.00087724341238 +/- 8.22e-15] log-moment upper [0.0009778685008932 +/- 2.01e-17] head approximation err [1.98465e-10 +/- 4.54e-16]",
+        "83 20.0 prime correction [0.00050 +/- 5.61e-6] high variance upper [0.0001639978197006 +/- 2.28e-17]"
+      ]
+    }
+  ],
+  "dependencies_sha256": {
+    "research-ultra-1643/baseline-audit/extension/all-pairs-83-h40000-direct300-split8.json": "1b0c2189b55de3f1b2363b80ea4b3fee1a4521c7b904c88cb8331664c50688d0",
+    "research-ultra-1643/baseline-audit/extension/direct-83-h40000-bands19-20-lag300.json": "5ea86cba5cdcdd197dc630d2a7caf9c318623c3279a3c7d73614416393feba40",
+    "research-ultra-1643/baseline-audit/extension/distant_pairs.py": "735b43f49e2471784ada5f773d6e325114b5f020a2eba2dd74068983f16ba5b2",
+    "research-ultra-1643/baseline-audit/extension/lag_kernels.py": "793e063b361e0418db334456171f3a5966d3a1898038642b4932e6b44a39f682",
+    "research-ultra-1643/baseline-audit/extension/signed-B20-83.log": "fab578c38640db716e38f3495c8f75bf181520f919abf96ccb75062b73a7e1cf",
+    "research-ultra-1643/baseline-audit/extension/tail_cert.py": "a455d88778ad48ac01673dc80b57720b5c72d8b72cf14152b5a2ed3948e69787",
+    "research-ultra-1643/baseline-audit/extension/variance-83-b20-chi40000-f40000-all.json": "f332764acf661ce2959af9c937a2bfa3bdd0dfe38d74b862b91b5c3f0663be25",
+    "research-ultra-1643/height/extension/certified83-chi-40000.json": "241547ffb5d7bb78c110d9ba6fcb73199f7f7ff7acf418a20b377a339a867137",
+    "research-ultra-1643/height/extension/certified83-f-40000.json": "02ede79737b2b6c0f470e3e2251dd11f6cd875bd078e967f4be4d8dc07027564",
+    "research-ultra-1643/parent/extension/all_pairs.py": "b5fa8578b7cafbec0dfe93b092eab720d164f9c9778e4efe52a0d322a9399f7c",
+    "research-ultra-1643/parent/extension/allpairs-83-40000.json": "77c7ac835387d885ec9c5a3f1ac54146ae3c591a7b336a393a90d6af06f0c992",
+    "research-ultra-1643/parent/extension/b20-primary-83.log": "34323e72fa119323ee7a3d4a995558d59664fb45f49435356c7a624e963ca7c6",
+    "research-ultra-1643/parent/extension/compose_all.py": "8162c8a73d464bd3fc9859cf974bf97d69d96887fba2310c352e5cbbdc52f36e",
+    "research-ultra-1643/parent/extension/pair_certificate.py": "6a69ae14f2e82a75fe74c7eea2d780de16d08f697733e9d5c520540572e51ef0",
+    "research-ultra-1643/parent/variance.py": "b5d636549740f6d5c123256f956cef1b4ba53ffc27bb2808ae891b4a0ce221c8"
+  }
+}

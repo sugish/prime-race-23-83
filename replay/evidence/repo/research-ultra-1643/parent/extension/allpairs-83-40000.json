@@ -1,0 +1,32 @@
+{
+  "D": -83,
+  "status": "certified",
+  "cutoff": 40000,
+  "height": 10000,
+  "positive_zeros": 159951,
+  "pairs": 12792081225,
+  "near_pairs": 47940150,
+  "largest_near_lag": 300,
+  "source_sha256": {
+    "certified83-chi-40000.json": "241547ffb5d7bb78c110d9ba6fcb73199f7f7ff7acf418a20b377a339a867137",
+    "certified83-f-40000.json": "02ede79737b2b6c0f470e3e2251dd11f6cd875bd078e967f4be4d8dc07027564"
+  },
+  "totals": {
+    "19": {
+      "near": "1723909192481567/31250000000000000000",
+      "far": "24642929488119/500000000000000000000",
+      "total": "27607190009193191/500000000000000000000",
+      "shells": 89
+    },
+    "20": {
+      "near": "10281277995399441/200000000000000000000",
+      "far": "44469369057021/1000000000000000000000",
+      "total": "25725429673027113/500000000000000000000",
+      "shells": 89
+    }
+  },
+  "sources_sha256": {
+    "all_pairs.py": "b5fa8578b7cafbec0dfe93b092eab720d164f9c9778e4efe52a0d322a9399f7c",
+    "pair_certificate.py": "6a69ae14f2e82a75fe74c7eea2d780de16d08f697733e9d5c520540572e51ef0"
+  }
+}

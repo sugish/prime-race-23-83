@@ -1,0 +1,30 @@
+{
+  "D": -83,
+  "family": "f",
+  "height": 5000,
+  "count": 12555,
+  "digits": 650,
+  "precision": 3000,
+  "sampling": 8500,
+  "strip": 23,
+  "width": 14,
+  "local_interpolation": 1080,
+  "frequency_length": 2097152,
+  "cutoff": 1940,
+  "alpha_deficit": "1/20",
+  "left_signs_alternate": true,
+  "first_left_sign": 1,
+  "alias": "[1.822998307480184520e-906 +/- 2.08e-925]",
+  "truncation": "[4.746383930211845132e-831 +/- 9.45e-851]",
+  "interpolation": "[5.849941213936323734e-802 +/- 3.38e-821]",
+  "uniform_error": "[5.849941213936323734e-802 +/- 3.38e-821]",
+  "minimum_endpoint_abs": "[1.740816606477175318e-758 +/- 2.46e-777]",
+  "source_sha256": {
+    "roots83-f-2400-p450.json": "cffe29dd68106449d70c0021823051d98b37c10dde3ade3d4be8c48cc5e7f46d",
+    "roots83-f-2400-5000-p450.json": "7c20d0e4bf68d7e99f5b326ba6ce50d33a6fc45683cd931f2ab4defcbdf5bb15"
+  },
+  "table_sha256": "075ee4796da118e2f2a49cb7162eb291f20b24bcc442b363fc1ad82ebd69a2c2",
+  "archive_engine_sha256": "842f96e14393bfd4e6d83277160c322660982ca952d54a232a1510db3be77cc4",
+  "verifier_sha256": "08a09605f677553a1fe141bdb2a6e3e3fb107babb551c2f864bdd1b458d76dfb",
+  "elapsed_seconds": 526.15
+}

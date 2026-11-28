@@ -1,0 +1,33 @@
+{
+  "D": -23,
+  "core": 80,
+  "H": 1014,
+  "height": 10000,
+  "states": 3252614513,
+  "external": 40327,
+  "status": "certified",
+  "shifts_direct": [
+    0,
+    256,
+    512,
+    768,
+    1024
+  ],
+  "shifts_by_reflection": [
+    1791,
+    1535,
+    1279
+  ],
+  "exhaustive_candidate_comparisons": [
+    153975699,
+    153965542,
+    153950557,
+    153942814,
+    153924432
+  ],
+  "unresolved": 0,
+  "input_sha256": "9b9419ecddc899a55cb5999485c1b7679ab328e29aa7ce4853f60caa9ebcbaaf",
+  "log_sha256": "2e3ad0d7cac902bf5ba6086ac395dc2703dd37e23d7284f0caf3eba1fd3608a7",
+  "c_sha256": "78d523ef590d634f0c9b6027cb85ef6f53ab2b94bcd538a43cf807afc8658edb",
+  "exe_sha256": "261e17034df9fc3d0e9f6a89d3c336fedcb9a054d98e15c06a4d7a852d5ae813"
+}

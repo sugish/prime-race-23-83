@@ -1,0 +1,47 @@
+{
+  "D": -83,
+  "height": 10000,
+  "upper_cutoff": 40000,
+  "status": "certified",
+  "successors": 300,
+  "root_count": 159951,
+  "pair_count": 12792081225,
+  "arb_bits": 120,
+  "per_pair_denominator": "1000000000000000000000000000000000000",
+  "gain_lower": {
+    "19": "55214403323930986505561504891183/1000000000000000000000000000000000000",
+    "20": "51450892455482852657431506282093/1000000000000000000000000000000000000"
+  },
+  "decimal_lower": {
+    "19": "0.000055214403323930986505561504",
+    "20": "0.000051450892455482852657431506"
+  },
+  "root_tables_sha256": {
+    "research-ultra-1643/height/extension/certified83-chi-40000.json": "241547ffb5d7bb78c110d9ba6fcb73199f7f7ff7acf418a20b377a339a867137",
+    "research-ultra-1643/height/extension/certified83-f-40000.json": "02ede79737b2b6c0f470e3e2251dd11f6cd875bd078e967f4be4d8dc07027564"
+  },
+  "verifier_sha256": "793e063b361e0418db334456171f3a5966d3a1898038642b4932e6b44a39f682",
+  "direct_pair_count": 47940150,
+  "distant": {
+    "19": {
+      "distant_pairs": 12744141075,
+      "groups": 7263176,
+      "phase_tick_error": 790,
+      "distant_gain_lower": "24633937212903629232225789571/500000000000000000000000000000000000",
+      "decimal_lower": "0.000000049267874425807258464451"
+    },
+    "20": {
+      "distant_pairs": 12744141075,
+      "groups": 7263176,
+      "phase_tick_error": 831,
+      "distant_gain_lower": "11114309291258575072975654357/250000000000000000000000000000000000",
+      "decimal_lower": "0.000000044457237165034300291902"
+    }
+  },
+  "subdivisions": 8,
+  "phase_scale": 10000000000,
+  "coordinate_scale": 10000000000,
+  "weight_scale": 1000000000000000000000000,
+  "direct_witness_sha256": "5ea86cba5cdcdd197dc630d2a7caf9c318623c3279a3c7d73614416393feba40",
+  "distant_verifier_sha256": "735b43f49e2471784ada5f773d6e325114b5f020a2eba2dd74068983f16ba5b2"
+}

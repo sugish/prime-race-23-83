@@ -1,0 +1,30 @@
+{
+  "D": -23,
+  "L": 10000,
+  "variance_above_10000_upper": "0.000104538234225",
+  "variance_upper": "0.000104538234225",
+  "gross_lower": "0.961351242040795889678",
+  "curvature_upper": "20.56778987363",
+  "curvature_charge_upper": "0.00215012043530011609098675",
+  "linear_upper": "0.00016630072363133188559883845348939",
+  "upper_percent": "4.096517911813555829858558845348939",
+  "variance_file": "variance-23-v2.json",
+  "variance_sha256": "371f59cc3123463e852157d8d9393af1556077e7a04252e66d19ca66ce837e57",
+  "numeric_file": "numeric-safe-10000-L10000.txt",
+  "numeric_sha256": "10d0fd4f8008809a8a713dc829c6f17949b92ca56bc9316907eb3078e35d62e0",
+  "status": "certified",
+  "T": 10000,
+  "core": 80,
+  "d": 420,
+  "original_amplitudes": true,
+  "coefficient_sha256": "8a4b89fbf0f6787a4a4345edebed5f1880f1077118d9bf5008509af2d1ddb9d3",
+  "inputs": {
+    "research-new-moment\\wide23-420-mix603.json": "96f84e680729820cee37ccbe37abf1db09e58c2337c092b2c507d155bb06eb5f",
+    "research-ultra-1643\\height\\wide23-420-mix603-T10000-L10000.json": "8a4b89fbf0f6787a4a4345edebed5f1880f1077118d9bf5008509af2d1ddb9d3",
+    "research-ultra-1643\\height\\numeric-safe-10000-L10000.txt": "10d0fd4f8008809a8a713dc829c6f17949b92ca56bc9316907eb3078e35d62e0",
+    "research-ultra-1643\\parent\\variance-23-v2.json": "371f59cc3123463e852157d8d9393af1556077e7a04252e66d19ca66ce837e57",
+    "research-ultra-1643\\height\\native-certified-10000.json": "18fba663537832820b4fbc83098ba3b7c4781f47bf3a46a44a01a0f7ae929616",
+    "research-ultra-1643\\height\\authentication-chi.json": "37b756e6ac36bfedcd0041cf53cf4f413445c01466f396d4549a7545a16ec796",
+    "research-ultra-1643\\height\\authentication-f.json": "45713b427d51a607ce9be0b83f36621984141c279f0b0adae7b97866c9dd42cb"
+  }
+}

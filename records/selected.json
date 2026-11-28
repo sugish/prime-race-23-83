@@ -1,0 +1,19 @@
+{
+  "method": "raw-square",
+  "primary_upper": "4086435528510658128335974921485431/1000000000000000000000000000000000",
+  "primary_lower": "20457232372173260375507/5000000000000000000000",
+  "independent_upper": "4086118916403292943289567/1000000000000000000000000",
+  "independent_lower": "818355385030729927944619/200000000000000000000000",
+  "variance_upper": [
+    "69/500000",
+    "77/500000"
+  ],
+  "common_upper_percent": "4.086435528511",
+  "common_lower_percent": "4.091446474434",
+  "separation_percentage_points": "5010945923/1000000000000",
+  "separated": true,
+  "reintegrations_sha256": {
+    "upper-free3-raw-square.json": "0217edc262b523bddc5c8d9ede892843ae0e4e5c20d80acb1a6ce82cc8a7782e",
+    "lower-cap28-raw-square.json": "b81750b9f91c51602fe23d1b053e9e21c5e027d515812a6432544af9a38e6ed4"
+  }
+}

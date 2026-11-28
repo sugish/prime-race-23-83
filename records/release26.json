@@ -1,0 +1,34 @@
+{
+  "upper23_percent": "3.804748297350487884022329",
+  "lower83_percent": "4.259078236292462337",
+  "certified_separation_percentage_points": "0.454329938941974452977671",
+  "upper23_witnesses": [
+    {
+      "file": "witnesses/upper23-production.json",
+      "field": "primary_percent_upper",
+      "sha256": "e3836d9de8cc5a5bcb1191f0ed9c6564c45afe6a78d0c1328b7abcb81fb96d10",
+      "method": "production"
+    },
+    {
+      "file": "witnesses/upper23-audit.json",
+      "field": "upper_percent_24",
+      "sha256": "b6970599d5bb14171a07b035acbb7ecf08d7d17f3eabfccef7db27594b97d608",
+      "method": "audit"
+    }
+  ],
+  "lower83_witnesses": [
+    {
+      "file": "witnesses/lower83-production.json",
+      "field": "lower_percent",
+      "sha256": "8fbce14250dc45aee1517061a7d45ef2af3d100412e926b90299d2f6524ca798",
+      "method": "production"
+    },
+    {
+      "file": "witnesses/lower83-audit.json",
+      "field": "lower_percent",
+      "sha256": "873d059d0f469146c02e143d84bf3aa2750f832125ce76ad8ba87995c961384a",
+      "method": "audit"
+    }
+  ],
+  "source_ledger_sha256": "f395fa61167ad2ace53afe86c5a86d268c03dcf8bbd3413fa502b4e8199e7137"
+}

@@ -1,0 +1,21 @@
+{
+  "D": -83,
+  "core": 120,
+  "degree": 420,
+  "T": 2300,
+  "L": 5000,
+  "small": 8499,
+  "high": 11971,
+  "rank": 121,
+  "four_comparisons": 24708880,
+  "triple_comparisons": 186787363,
+  "unresolved": 0,
+  "four_sha256": "3deae90ac964ac5dcb40a9b9df16037acf3aaefa18c7197e37aa0f83cb49942d",
+  "mixed_sha256": "64e94b00c7052c4b566e383cf7b4f9369fe7637071a169a096676ccdc08afb61",
+  "source_sha256": {
+    "chi": "388b6c6fdf86ecdda69587e907dc30580e1dcbb3b6b6768f6b7cf0e26da5b152",
+    "f": "075ee4796da118e2f2a49cb7162eb291f20b24bcc442b363fc1ad82ebd69a2c2"
+  },
+  "first_n_order_agrees_with_450": true,
+  "every_cut_membership_agrees": true
+}

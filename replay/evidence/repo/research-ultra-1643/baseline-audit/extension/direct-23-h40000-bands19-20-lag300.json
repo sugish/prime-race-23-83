@@ -1,0 +1,24 @@
+{
+  "D": -23,
+  "height": 10000,
+  "upper_cutoff": 40000,
+  "status": "certified",
+  "successors": 300,
+  "root_count": 147696,
+  "pair_count": 44263650,
+  "arb_bits": 120,
+  "per_pair_denominator": "1000000000000000000000000000000000000",
+  "gain_lower": {
+    "19": "5627572146390511891400786137519/125000000000000000000000000000000000",
+    "20": "20986036741883799174802234455013/500000000000000000000000000000000000"
+  },
+  "decimal_lower": {
+    "19": "0.000045020577171124095131206289",
+    "20": "0.000041972073483767598349604468"
+  },
+  "root_tables_sha256": {
+    "research-ultra-1643/parent/certified23-chi-40000.json": "76018edc39675f9cf9a6a77e1240e492dcbd66a2b238d02bb8ebe5d86557af47",
+    "research-ultra-1643/parent/certified23-f-40000.json": "1d3a51daebf01a91f1b50e68d2edf65f9066db99a5ba1489fcbcd886d486f35b"
+  },
+  "verifier_sha256": "793e063b361e0418db334456171f3a5966d3a1898038642b4932e6b44a39f682"
+}
