@@ -10,6 +10,8 @@ Each of the forms $u^2+uv+6v^2$ and $u^2+uv+21v^2$ represents one sixth of all p
 
 The first form (discriminant $-23$) has an upper logarithmic lead density below **3.805%**. The second ($-83$) has a lower logarithmic lead density above **4.259%**. [Exact bounds and definition](#the-comparison)
 
+A separate calculation recomputes the projection errors and separates the two densities at **4.0865%**. [Reproduce the 4.0865% comparison](replay/selected-scope.md#a-second-route-recomputes-the-projection-costs) · [Questions for independent review](VERIFICATION.md#questions-for-an-independent-review)
+
 ## Research contribution
 
 Nathan Ng already studied the same two discriminants. His thesis gives the comparison of one Frobenius class with all primes in Lemma 5.1.1 and tabulates races between pairs of classes within each field in §5.3.1, assuming RH and linear independence. For races between quadratic residues and nonresidues, Fiorilli obtained density bounds under GRH and a condition on zero multiplicities that is weaker than linear independence. [Ng, *Limiting distributions and zeros of Artin L-functions*, Chapter 5](https://www.cs.uleth.ca/~nathanng/RESEARCH/phd.thesis.pdf) · [Fiorilli, *Highly biased prime number races*, §2](https://arxiv.org/html/1210.6946#S2)
