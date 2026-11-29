@@ -10,7 +10,7 @@ Each of the forms $u^2+uv+6v^2$ and $u^2+uv+21v^2$ represents one sixth of all p
 
 The first form (discriminant $-23$) has an upper logarithmic lead density below **3.805%**. The second ($-83$) has a lower logarithmic lead density above **4.259%**. [Exact bounds and definition](#the-comparison)
 
-A separate calculation recomputes the projection errors and separates the two densities at **4.0865%**. [Reproduce the 4.0865% comparison](replay/selected-scope.md#a-second-route-recomputes-the-projection-costs) · [Questions for independent review](VERIFICATION.md#questions-for-an-independent-review)
+A separate calculation recomputes the projection errors and separates the two densities at **4.0865%**. [Proof from prime counts to density bounds](replay/selected-transfer.md) · [Reproduce the numerical comparison](replay/selected-scope.md#a-second-route-recomputes-the-projection-costs) · [Questions for independent review](VERIFICATION.md#questions-for-an-independent-review)
 
 ## Research contribution
 

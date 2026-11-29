@@ -28,7 +28,7 @@ $$
 <4.086941157160\% \le \underline\delta_{-83}.
 $$
 
-Thus the strict ordering survives a separate calculation of these costs. The first route uses the original projection charges to clear 4.09%. The second clears 4.0865%. Both use the logarithmic mean-square transfer and the same GRH hypotheses. [End-to-end calculation of the costs](selected_full.py) · [Upper projection](selected_upper_projection.py) · [Lower projection and band prices](selected_lower_projection.py) · [Gram estimates](selected_projection_math.py)
+Thus the strict ordering survives a separate calculation of these costs. The first route uses the original projection charges to clear 4.09%. The second clears 4.0865%. Both use the logarithmic mean-square transfer and the same GRH hypotheses. [Proposition connecting these endpoints to primes](selected-transfer.md) · [End-to-end calculation of the costs](selected_full.py) · [Upper projection](selected_upper_projection.py) · [Lower projection and band prices](selected_lower_projection.py) · [Gram estimates](selected_projection_math.py)
 
 ## Which finite relations can be checked from the zero boxes?
 
