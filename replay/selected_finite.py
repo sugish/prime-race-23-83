@@ -107,7 +107,7 @@ def read_inputs(disc, selected, packet, bulk):
     return witness, record(fine_name), record(base_name), record, census
 
 
-def waves(disc, height, outer, head_count, record):
+def physical_waves(disc, height, outer, head_count, record):
     combined = []
     for family, mass in (("chi", 1), ("f", 2)):
         boxes = record(f"certified{disc}-{family}-10000.json")
@@ -160,9 +160,13 @@ def waves(disc, height, outer, head_count, record):
         and all(g < height for g, _ in head),
         "ambiguous finite head",
     )
-    small = [a for g, a in rest if g < height]
-    mid = [a for g, a in rest if g > height and g < outer]
-    return head, small, mid
+    return head, rest
+
+
+def residual_bands(rest, height, outer):
+    return [a for g, a in rest if g < height], [
+        a for g, a in rest if g > height and g < outer
+    ]
 
 
 def integrate(disc, head, small, mid, fine, base):
@@ -236,7 +240,8 @@ def main():
             )
             height, outer, size = (5000, 10000, 80) if disc == 23 else (1500, 5000, 120)
             require(base["n"] == size and base["T"] == height, "model identity")
-            head, small, mid = waves(disc, height, outer, size, record)
+            head, rest = physical_waves(disc, height, outer, size, record)
+            small, mid = residual_bands(rest, height, outer)
             require(
                 census == (height, len(head), len(small), len(mid)),
                 "zero boxes and nonresonance scans use different frequency ranges",

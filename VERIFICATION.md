@@ -35,6 +35,8 @@ For $-23$ subtract the result from one. For $-83$ use it directly. This gives **
 
 The **selected 4.09% certificate** has a separate replay from its zero intervals and fixed polynomials. It recomputes the finite polynomial integral and middle-band diagonal for each discriminant, and checks the far-tail variance caps against the same rational inputs used at the endpoints. The scope note lists the steps that can be regenerated and the upstream data still supplied as certificates. [Selected certificate, commands and dependencies](replay/selected-scope.md)
 
+A second replay calculates the projection and curvature costs from the same enclosed zeros and polynomial witnesses. Its two bounds straddle **4.0865%** and prove the same ordering. [Computation and one-sided bounds](replay/selected-scope.md#a-second-route-recomputes-the-projection-costs)
+
 ### The strongest reported bounds
 
 The two computations of the $-23$ upper bound give approximately 3.80273837% and 3.80474830%. The two $-83$ lower bounds are approximately 4.25907824% and 4.26005317%. A common upper bound takes the maximum, and a common lower bound takes the minimum. The root verifier checks the recorded SHA-256 of all four original endpoint witnesses and does these comparisons with exact fractions. The strongest interval and the one-cut interval use different certificates. [Release 26 and four linked witness files](records/release26.json) · [Separate, reduced comparison at 4.09%](records/selected.json)

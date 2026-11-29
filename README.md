@@ -45,7 +45,7 @@ For the error $(\log x)(A_D(x)-\pi(x)/6)/\sqrt{x}$, the explicit formula gives a
 
 ## What you can check
 
-For the smaller comparison at **4.09%**, the replay starts from zero intervals and polynomial coefficients, recomputes the finite integrals and checks both tail variance caps. Its dependency table identifies the computational and analytic inputs still needed for a full independent confirmation. [Reproduce the 4.09% comparison](replay/selected-scope.md)
+For the smaller comparison at **4.09%**, the replay integrates the fixed polynomials over the finite model, checks both tail variance caps and applies the archived projection costs. A second calculation recomputes those costs from the enclosed zeros and separates the same two densities at **4.0865%**. [Reproduce both comparisons and inspect their shared inputs](replay/selected-scope.md)
 
 From the repository root, run the following command with Python 3.11 or later. It counts represented primes through both first crossings, then checks input ranges and the final rational arithmetic for three comparisons.
 

@@ -19,6 +19,17 @@ The first command requires only the Python 3.11+ standard library. The second us
 
 The finite replay gives an upper bound of 4.086119% for $-23$, rounded up, and a lower bound of 4.091776% for $-83$, rounded down. The two original reintegration files are pinned by the hashes in the selected record. The code checks cut membership, counts and disjointness of the enclosed zeros and reads the finite relation receipts. Certification of those zeros and exclusion of the stated finite relations are earlier steps. [Finite calculation](selected_finite.py) · [Quartic repair](selected_quartic.py)
 
+### A second route recomputes the projection costs
+
+Run `uv run replay/selected_full.py` from the repository root. Starting with the same fixed polynomials, enclosed zeros, finite relation exclusions and two bandwidth-17 variance caps, it recomputes the projection, curvature and rounding costs. For $-83$ it prices the error across 50 frequency cutoffs. With outward rounding, it gives
+
+$$
+\overline\delta_{-23}\le 4.085871484609\% < 4.0865\%
+<4.086941157160\% \le \underline\delta_{-83}.
+$$
+
+Thus the strict ordering survives a separate calculation of these costs. The first route uses the original projection charges to clear 4.09%. The second clears 4.0865%. Both use the logarithmic mean-square transfer and the same GRH hypotheses. [End-to-end calculation of the costs](selected_full.py) · [Upper projection](selected_upper_projection.py) · [Lower projection and band prices](selected_lower_projection.py) · [Gram estimates](selected_projection_math.py)
+
 For a direct check of part of those relation receipts, run the following command.
 
 ~~~sh
