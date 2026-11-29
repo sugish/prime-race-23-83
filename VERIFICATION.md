@@ -1,6 +1,6 @@
 # How to check the comparison
 
-[English overview](README.md) · [日本語の概要](README.ja.md)
+[English overview](README.md) · [Japanese summary](README.ja.md)
 
 ### Choose a check
 

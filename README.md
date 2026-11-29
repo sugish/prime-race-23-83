@@ -1,6 +1,6 @@
 # Which quadratic form exceeds its one-sixth share more often?
 
-[日本語の概要](README.ja.md) · [Verification guide](VERIFICATION.md) · [Lean proofs](lean/README.md)
+[Japanese summary](README.ja.md) · [Verification guide](VERIFICATION.md) · [Lean proofs](lean/README.md)
 
 Each of the forms $u^2+uv+6v^2$ and $u^2+uv+21v^2$ represents one sixth of all primes in the limit. The second form first exceeds that share at 2,539, when it represents 62 of the first 371 primes. The first form takes until 1,959,241, when it represents 24,356 of the first 146,133. Does the second form also spend more time ahead in the long run?
 
