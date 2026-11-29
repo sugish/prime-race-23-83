@@ -1,10 +1,14 @@
 # Which quadratic form exceeds its one-sixth share more often?
 
-[日本語版](README.ja.md) · [Verification guide](VERIFICATION.md)
+[日本語の概要](README.ja.md) · [Verification guide](VERIFICATION.md) · [Lean proofs](lean/README.md)
 
 Each of the forms $u^2+uv+6v^2$ and $u^2+uv+21v^2$ represents one sixth of all primes in the limit. The second form first exceeds that share at 2,539, when it represents 62 of the first 371 primes. The first form takes until 1,959,241, when it represents 24,356 of the first 146,133. Does the second form also spend more time ahead in the long run?
 
 **Assuming the generalized Riemann hypothesis (GRH) for four specified $L$-functions, the answer is yes on a logarithmic time scale.** For all sufficiently large $X$, the second form has spent more of the interval from 2 to $X$ above one sixth, by over **0.45 percentage points**. The comparison requires no assumption of linear independence among the imaginary parts of the zeros.
+
+![An arrow points left from 3.805% for discriminant −23 and another points right from 4.259% for discriminant −83. The two ranges are disjoint.](figures/density-bounds.png)
+
+The first form (discriminant $-23$) has an upper logarithmic lead density below **3.805%**. The second ($-83$) has a lower logarithmic lead density above **4.259%**. [Exact bounds and definition](#the-comparison)
 
 ## Research contribution
 
@@ -32,8 +36,6 @@ This weighting gives each interval from $x$ to $2x$ the same weight.
 | $-83$ | $u^2+uv+21v^2$ | Lower logarithmic density at least **4.259078236292462337%** |
 
 The upper and lower densities are the limsup and liminf of $d_D(X)$. Their separation is at least **0.454329938941974452977671 percentage points**. The use of limsup and liminf leaves open whether each proportion converges.
-
-![Upper bound for −23 points left from 3.805%. Lower bound for −83 points right from 4.259%. The intervals are disjoint.](figures/density-bounds.png)
 
 ## Where the bounds come from
 
