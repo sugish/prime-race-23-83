@@ -9,6 +9,14 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: python3 -I -B verify.py
       - run: python3 -I -B replay/verify.py
+      - name: Rebuild the selected 4.09 percent finite integrals and tail caps
+        run: |
+          python3 -I -B replay/selected_relations.py
+          python3 -B replay/selected_tail.py
+          python3 -m venv "$RUNNER_TEMP/selected-replay"
+          "$RUNNER_TEMP/selected-replay/bin/python" -m pip install --only-binary=:all: python-flint==0.9.0
+          "$RUNNER_TEMP/selected-replay/bin/python" -B replay/selected_finite.py
+          "$RUNNER_TEMP/selected-replay/bin/python" -B replay/selected_raw.py
   lean-endpoints:
     runs-on: ubuntu-latest
     steps:

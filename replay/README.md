@@ -1,5 +1,7 @@
 # Reproducing the four-percent comparison
 
+For the selected comparison that separates the two densities at **4.09%**, a dedicated replay starts from the finite zero intervals and fixed polynomials and checks the tail variance budget. [Reconstruct the 4.09% certificate](selected-scope.md)
+
 For \(D=-23,-83\), let \(A_D(x)\) count the primes up to \(x\) represented by \(u^2+uv+6v^2\) and \(u^2+uv+21v^2\), respectively. The event is \(6A_D(x)>\pi(x)\). Its upper and lower logarithmic densities are the limsup and liminf of its cumulative logarithmic frequency.
 
 Assuming GRH for the quadratic Dirichlet and weight-one dihedral \(L\)-functions for each discriminant, the short certificate gives the following bounds. It uses rigorously certified finite zero relations and allows rational dependencies among zero ordinates.
