@@ -20,6 +20,8 @@ Ngの博士論文は、同じ判別式 −23 と −83 をすでに扱ってい�
 
 「ディリクレ $L$ 関数のGRHを扱うLean証明で使われた道具を、二次形式が表す素数の問題に生かせるか」という問いから、この研究は始まりました。出発点は `lsernau/grh-lean` の短縮版です。研究の初期には、そこで使われた零点定理を法23・83の二次指標に適用するLeanコードを書きました。また、所定の仮定の下で、どれほど先の時刻にも偏差が基準を超えうることを示すLandauの補題の使い方を検討しました。[参照した零点定理](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L10)・[Landauの補題](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Lib/Analytic/Landau/PolarLandau.lean#L88)
 
+そこから生まれたのが、4本の $L$ 関数にGRHを仮定すれば、零点の虚部の線形独立性まで仮定せずに、どちらの形式が対数目盛でより長く $1/6$ を上回るかを判定できるか、という問いです。
+
 ### 先行割合の比較
 
 | 判別式 | 形式（$u,v$ は整数） | 先行割合についての結論 |
