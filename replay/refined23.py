@@ -27,6 +27,10 @@ def quadratic_hardy_signs(D, tick, scale, *, precision=1900):
         raise ValueError("expected conductor 23 or 83, positive scale and at least 64 bits")
     with ctx.workprec(precision):
         character = dirichlet_char(D, D - 1)
+        residues = {n*n % D for n in range(1, D)}
+        if character(0) != 0 or any(character(n) != (1 if n in residues else -1)
+                                    for n in range(1, D)):
+            raise ArithmeticError("unexpected values of the quadratic character")
         log_conductor = (arb(D) / arb.pi()).log()
 
         def endpoint(numerator):

@@ -10,6 +10,7 @@
 | Does Lean prove that 2,539 is the first lead for $D=-83$? | Run the finite project in [lean/README.md](lean/README.md). | Lean 4.34.1, pinned mathlib, integer primality and representability. No GRH assumption. |
 | Does the final rational comparison follow in the Lean kernel? | In `lean`, run `lean FinalOrder26.lean` and `lean SelectedOrder.lean`. | Lean 4.33.1 standard library. The endpoints are inputs to these theorems. |
 | Can I follow the numerical evidence for an ordering? | Use the [portable numerical replay](replay/README.md). | Selected finite and tail certificates, enclosed zeros, and the stated mathematical transfer. |
+| Can I rebuild the smaller comparison from the functions themselves? | In GitHub Actions select **Run workflow → all**, or run the commands in the [selected witness guide](replay/selected-scope.md). | Four finite-height contour counts, high-precision endpoint signs, the bounded relation searches, finite integrals and tail estimates. The analytic transfer to the primes assumes GRH for the four functions. |
 
 The integer check uses $4p=(2u+v)^2+|D|v^2$. It enumerates nonnegative $v$ and $|2u+v|$ of the same parity up to the search limit. This covers every integral representation, including zero coordinates. A crossing can occur only at a prime. The earliest counts are 24,356 of 146,133 for $D=-23$ and 62 of 371 for $D=-83$.
 

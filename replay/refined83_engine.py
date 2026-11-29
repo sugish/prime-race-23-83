@@ -151,7 +151,7 @@ def fft_endpoints(disc, family, scale, ticks, *, height=5000, precision=3000,
             mid = int(float(t/dt))
             base = mid-W//2+1
             x = t/dt-base
-            require(W//2-1 < x and x < W//2 and first<=base and base+W-1<=last,
+            require(W//2-1 < x < W//2 and first<=base and base+W-1<=last,
                     "interpolation cell")
             block = samples[base-first:base-first+W]
             ww = [c/(x-j) for j,c in enumerate(coeffs)]

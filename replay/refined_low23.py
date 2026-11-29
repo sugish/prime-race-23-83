@@ -13,6 +13,7 @@ import hashlib
 import itertools
 import json
 from fractions import Fraction
+from math import isqrt
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -61,8 +62,36 @@ def fixed_ticks(family):
     return ticks
 
 
+def check_eta_coefficients():
+    """Check the full degree-65536 theta polynomial against the eta product."""
+    from refined83_engine import theta_coefficients
+    from flint import arb
+
+    limit = 1 << 16
+    damping = 2 * arb.pi() / arb(23).sqrt() * (arb(1)/32).sin()
+    require(GRID["f"]["L"]/damping + 3 < limit, "theta polynomial exceeds eta check")
+    # Euler's pentagonal identity gives each coefficient of
+    # q*prod(1-q^n)(1-q^(23n)) by a finite signed convolution.
+    terms = [(0, 1)]
+    for k in range(1, isqrt(limit) + 1):
+        sign = -1 if k % 2 else 1
+        for exponent in (k*(3*k-1)//2, k*(3*k+1)//2):
+            if exponent < limit:
+                terms.append((exponent, sign))
+    coefficients = [0] * (limit + 1)
+    for i, a in terms:
+        for j, b in terms:
+            n = 1 + i + 23*j
+            if n > limit:
+                break
+            coefficients[n] += a*b
+    require(coefficients == theta_coefficients(23, limit), "weight-one eta coefficients")
+
+
 def run(family, full):
     ticks = fixed_ticks(family)
+    if family == "f":
+        check_eta_coefficients()
     if full:
         from refined83_engine import fft_endpoints
 

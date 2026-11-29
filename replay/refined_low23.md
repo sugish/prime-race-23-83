@@ -19,4 +19,15 @@ The all-endpoint commands reuse the rotated theta integral and blocked Fourier t
 | Quadratic | 1,930 | 8,400 | 740 | 1,250 |
 | Weight one | 2,080 | 9,100 | 840 | 1,380 |
 
+For the weight-one series the driver recomputes all coefficients through degree 65,536 twice. The first method counts the representations by the two quadratic forms and takes half their difference. The second uses Euler's pentagonal identity to expand $q\prod_{n\ge1}(1-q^n)(1-q^{23n})$. This degree covers the full polynomial used in the Fourier calculation.
+
 The launcher hashes the three public tick tables against the relation checker's commitments and uses exact rational arithmetic to place each refined interval strictly inside its corresponding coarse interval. The coarse argument-principle replay establishes the total count with multiplicity. Together with its disjoint coarse sign changes, that count gives one simple zero per coarse box. A new sign change inside each refined box then locates that same zero to the precision needed by the witness. [Endpoint checks](refined_low23.py) · [Coarse boxes and contour counts](zero_provenance.md) · [Relation filters](relations_quartic23.md)
+
+## Full replay results
+
+| Series | Endpoints checked | Uniform Fourier error below | Minimum absolute endpoint value above |
+|---|---:|---:|---:|
+| Quadratic | 14,030 | $2.384\times10^{-527}$ | $1.267\times10^{-482}$ |
+| Weight one | 23,068 | $6.261\times10^{-559}$ | $4.847\times10^{-518}$ |
+
+All 18,549 refined intervals passed. The endpoint magnitudes in this table use the rotated theta normalization. On the Windows research machine the two series ran concurrently in separate processes and finished in 146 and 187 seconds respectively. Their observed peak working sets were 545 and 627 MiB.

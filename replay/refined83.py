@@ -9,6 +9,7 @@ import hashlib
 import json
 import time
 from fractions import Fraction
+from itertools import pairwise
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -32,7 +33,7 @@ def main():
     ticks, scale = data["ticks"], data["scale"]
     require(scale==10**650 and data["radius"]==1, "interval scale")
     require(len(ticks)==(8035 if args.family=="chi" else 12555), "table length")
-    require(all(t+2<u for t,u in zip(ticks, ticks[1:])), "overlapping intervals")
+    require(all(t+2<u for t,u in pairwise(ticks)), "overlapping intervals")
     require(1<ticks[0] and ticks[-1]+1<5000*scale, "table height")
     coarse_path = (Path(__file__).resolve().parent / "evidence" / "old-work" /
                    "race-three-high" / f"certified83-{args.family}-10000.json")
@@ -43,7 +44,7 @@ def main():
     require(hashlib.sha256(coarse_raw).hexdigest()==coarse_hash, "coarse table hash")
     coarse = json.loads(coarse_raw, parse_float=Fraction)
     centers, radius = coarse["positive_zeros"], coarse["radius"]
-    require(radius>0 and all(y-x>2*radius for x,y in zip(centers, centers[1:]))
+    require(radius>0 and all(y-x>2*radius for x,y in pairwise(centers))
             and all(abs(x-5000)>radius for x in centers), "coarse intervals")
     low = [x for x in centers if x<5000]
     require(len(low)==len(ticks) and all(abs(t-scale*x)+1 <= scale*radius
