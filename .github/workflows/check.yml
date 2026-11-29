@@ -5,10 +5,10 @@ on:
   workflow_dispatch:
     inputs:
       suite:
-        description: Select the complete replay or only the contour and sign checks
+        description: Select the complete replay, contour counts or high-precision endpoints
         type: choice
         default: all
-        options: [all, zeros]
+        options: [all, zeros, refined]
 permissions:
   contents: read
 jobs:
@@ -48,7 +48,7 @@ jobs:
           "$RUNNER_TEMP/relation-replay/bin/python" -m pip install --only-binary=:all: 'numpy>=2,<3'
           "$RUNNER_TEMP/relation-replay/bin/python" -B "replay/relations_${{ matrix.check }}.py"
   count-zeros:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.suite != 'refined'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -63,6 +63,21 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/zero-replay"
           "$RUNNER_TEMP/zero-replay/bin/python" -m pip install --only-binary=:all: python-flint==0.9.0 'numpy>=1.26,<3'
           "$RUNNER_TEMP/zero-replay/bin/python" -B replay/zero_provenance.py --height ${{ matrix.height }} --discriminant ${{ matrix.discriminant }} --family ${{ matrix.family }}
+  refined-endpoints:
+    if: github.event_name == 'workflow_dispatch' && inputs.suite != 'zeros'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        block: [refined_low23, refined23, refined83]
+        family: [chi, f]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Enclose the two endpoint values for every refined interval
+        run: |
+          python3 -m venv "$RUNNER_TEMP/refined-replay"
+          "$RUNNER_TEMP/refined-replay/bin/python" -m pip install --only-binary=:all: python-flint==0.9.0
+          "$RUNNER_TEMP/refined-replay/bin/python" -B "replay/${{ matrix.block }}.py" --family ${{ matrix.family }} --all
   lean-endpoints:
     if: github.event_name != 'workflow_dispatch' || inputs.suite == 'all'
     runs-on: ubuntu-latest

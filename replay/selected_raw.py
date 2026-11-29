@@ -16,6 +16,7 @@ derivation is in race-three-tail/average-proof.txt in selected-raw-inputs.zip.
 """
 
 import argparse
+import json
 from fractions import Fraction
 from hashlib import sha256
 from io import BytesIO
@@ -51,10 +52,35 @@ def checked(raw, expected, name):
     return raw
 
 
+def verify_head_boxes(directory, disc):
+    """Link every 105-decimal detector interval to its finer certified box."""
+    archive_name = "selected-finite-data.zip" if disc == 23 else "bulk-data.zip"
+    with ZipFile(HERE / archive_name) as archive:
+        for tag in ("chi", "f"):
+            if disc == 23:
+                member = "roots23-f-2400-p450.json" if tag == "f" else "roots23-chi-5000-p450.json"
+            else:
+                member = f"repo/research-ultra-1643/arithmetic/roots83-{tag}-5000-p650.json"
+            fine = json.loads(archive.read(member))
+            name = f"roots{disc}-{tag}-2400-p105.json"
+            detector = json.loads((directory / "race-three-lower" / name).read_bytes())
+            ratio, remainder = divmod(fine["scale"], detector["scale"])
+            if remainder or ratio <= 1 or (detector["radius"], fine["radius"]) != (1, 1):
+                raise ValueError(f"{name}: incompatible scales or radii")
+            cut = 2400 * fine["scale"]
+            if any(abs(t - cut) <= 1 for t in fine["ticks"]):
+                raise ValueError(f"{name}: a fine box crosses the cutoff")
+            ticks = (t for t in fine["ticks"] if t < cut)
+            for t, center in zip(ticks, detector["ticks"], strict=True):
+                if abs(t - center * ratio) + 1 > ratio:
+                    raise ValueError(f"{name}: refined zero escapes detector interval")
+
+
 def stage(directory, disc):
     raw = (HERE / "selected-raw-inputs.zip").read_bytes()
     with ZipFile(BytesIO(checked(raw, CODE_PACKET_HASH, "analytic source packet"))) as packet:
         packet.extractall(directory)
+    verify_head_boxes(directory, disc)
     dest = directory / "race-three-high"
     dest.mkdir()
     with ZipFile(HERE / "selected-finite-data.zip") as finite:
