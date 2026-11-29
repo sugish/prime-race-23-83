@@ -30,13 +30,25 @@ $$
 
 Thus the strict ordering survives a separate calculation of these costs. The first route uses the original projection charges to clear 4.09%. The second clears 4.0865%. Both use the logarithmic mean-square transfer and the same GRH hypotheses. [End-to-end calculation of the costs](selected_full.py) · [Upper projection](selected_upper_projection.py) · [Lower projection and band prices](selected_lower_projection.py) · [Gram estimates](selected_projection_math.py)
 
-For a direct check of part of those relation receipts, run the following command.
+## Which finite relations can be checked from the zero boxes?
+
+For the common head and degree-two checks, run the following command.
 
 ~~~sh
 python -I -B replay/selected_relations.py
 ~~~
 
-This excludes all nontrivial integer relations supported on the 80 or 120 head ordinates with coefficient $\ell^1$ norm at most 844. With the indicated bounds on head coefficients, it also excludes relations involving one or two additional ordinates through height 5,000, including repeated ordinates after cancellation. It checks 18,469 additional ordinates for $-23$ and 20,470 for $-83$. The cases with three or four additional ordinates and the $-23$ band from 5,000 to 10,000 still use earlier receipts. [Relation verifier](selected_relations.py)
+Here the **head** consists of the 80 or 120 waves of largest amplitude. The command excludes all nontrivial relations supported on the head with coefficient $\ell^1$ norm at most 844. It also allows up to two signed additional ordinates through height 5,000, with repetitions. It checks 18,469 additional ordinates for $-23$ and 20,470 for $-83$. The following exhaustive searches supply the higher-degree and higher-band checks used by the two selected witnesses. [Common relation verifier](selected_relations.py)
+
+| Run from the repository root | Head coefficient bound and additional terms checked |
+|---|---|
+| `python -I -B replay/relations_quartic23.py` | $-23$, bound 844 and up to four other ordinates below 5,000. Eight direct partitions cover 682,244,861 two-term states each. [Proof, results and C11 build](relations_quartic23.md) |
+| `uv run replay/relations_high23.py` | $-23$, bound 842 and one ordinate between 5,000 and 10,000 plus up to two below 5,000. A separate check allows bound 844 and up to two terms both in the upper band. [Search and input checks](relations_high23.py) |
+| `uv run replay/relations_full83.py` | $-83$, bound 844 and up to four additional ordinates below 1,500, or bound 842 and one between 1,500 and 5,000 plus up to two below 1,500. The command also runs the degree-two check through 5,000. [Proof, results and resource requirements](relations_full83.md) |
+
+These finite checks exclude relations in the listed ranges, conditional on the enclosed ordinates. They allow repeated terms and remove trivial cancellations. Full linear independence of either zero set remains unnecessary. Manually running the repository's verification workflow on GitHub Actions also runs the three exhaustive searches.
+
+The four coarse zero tables can themselves be regenerated from the completed functions. Through height 10,000 there are respectively 15,132 and 25,275 positive ordinates for $-23$, and 17,175 and 27,317 for $-83$. For each series the replay checks disjoint sign-changing intervals and obtains a count with multiplicity from an independent contour. The contour and sign tests share the theta integrals and error estimates. The 450- and 650-decimal refinements used by the finite relation searches require correspondingly more precise endpoint checks. [Coarse enclosures, contour counts and reproduction commands](zero_provenance.md)
 
 ## Where the far-tail saving comes from
 
