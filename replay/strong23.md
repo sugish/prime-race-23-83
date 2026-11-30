@@ -24,12 +24,14 @@ Applying this as a percentage to the primes requires GRH for the two $-23$ funct
 
 ## Rebuild the inputs
 
+The [public Linux run at `117d651`](https://github.com/sugish/prime-race-23-83/actions/runs/46363438016) records a separate log for each stage. To repeat it, open [the strong-upper-bound workflow](../.github/workflows/strong23.yml) in GitHub Actions, choose **Run workflow**, and select `all`. The high-precision signs through 10,000 in the first row also have their own workflow in the [zero verification guide](zero_provenance.md).
+
 | What the input establishes | Reproduction guide |
 |---|---|
 | Every positive zero through 10,000 is in one of the 40,407 high-precision boxes used by the polynomials. | [Independent contour counts](zero_provenance.md) · [450-decimal signs in the low band](refined_low23.md) · [450-decimal signs in the high band](refined23.md) |
 | The constant terms computed by the moment program are the true time averages for these monomials. | [Relation lemma and its nine exhaustive searches](strong23_relations.md). The quartic search allows four additional terms at head degree 1,014. The sextic search treats the specific inner and outer supports at degree 1,016. |
 | The pairs subtracted in the variance estimate consist of distinct zeros above 10,000. | [Endpoint signs and contour counts through 80,000](strong23_zeros.md). The positive lists have 147,536 Dirichlet and 255,148 dihedral ordinates. |
-| The variance bound includes the infinitely many zeros above 80,000, including possible common or repeated ordinates. | [Bandwidth-20 detector, signed prime-power correction and positive pair subtraction](strong23_tail.md). The pair sum uses 843,074,428 unordered pairs. |
+| The variance bound includes the infinitely many zeros above 80,000, including possible common or repeated ordinates. | [Bandwidth-20 detector and positive pair subtraction](strong23_tail.md) · [Direct signed sum over 25,617,272 prime powers](strong23_raw.md). The pair sum uses 843,074,428 unordered pairs. |
 | The polynomial inequality applies at ties and passes from the actual residual to the strict prime lead. | [Proposition and proof](strong23-transfer.md). |
 
 ## Compare with the recomputed lower bound

@@ -12,6 +12,8 @@ The first form (discriminant $-23$) has an upper logarithmic lead density below 
 
 A separate calculation recomputes the projection errors and separates the two densities at **4.0865%**. [Proof from prime counts to density bounds](replay/selected-transfer.md) · [Reproduce the numerical comparison](replay/selected-scope.md#a-second-route-recomputes-the-projection-costs) · [Questions for independent review](VERIFICATION.md#questions-for-an-independent-review)
 
+The strong $-23$ upper witness also has a replay. Its 87 polynomial cells give an upper density below **3.801577671195%**. Paired with the recomputed $-83$ lower density of **4.086941157160%**, this separates the two by more than **0.285363485965 percentage points** under the same four GRH assumptions. [Recompute the inputs and endpoints](replay/strong23.md) · [Pass from the finite witness to the prime counts](replay/strong23-transfer.md)
+
 ## Research contribution
 
 Nathan Ng already studied the same two discriminants. His thesis gives the comparison of one Frobenius class with all primes in Lemma 5.1.1 and tabulates races between pairs of classes within each field in §5.3.1, assuming RH and linear independence. For races between quadratic residues and nonresidues, Fiorilli obtained density bounds under GRH and a condition on zero multiplicities that is weaker than linear independence. [Ng, *Limiting distributions and zeros of Artin L-functions*, Chapter 5](https://www.cs.uleth.ca/~nathanng/RESEARCH/phd.thesis.pdf) · [Fiorilli, *Highly biased prime number races*, §2](https://arxiv.org/html/1210.6946#S2)

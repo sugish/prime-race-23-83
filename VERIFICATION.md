@@ -11,6 +11,7 @@
 | Does the final rational comparison follow in the Lean kernel? | In `lean`, run `lean FinalOrder26.lean` and `lean SelectedOrder.lean`. | Lean 4.33.1 standard library. The endpoints are inputs to these theorems. |
 | Can I follow the numerical evidence for an ordering? | Use the [portable numerical replay](replay/README.md). | Selected finite and tail certificates, enclosed zeros, and the stated mathematical transfer. |
 | Can I rebuild the smaller comparison from the functions themselves? | In GitHub Actions select **Run workflow → all**, or run the commands in the [selected witness guide](replay/selected-scope.md). | Four finite-height contour counts, high-precision endpoint signs, the bounded relation searches, finite integrals and tail estimates. The analytic transfer to the primes assumes GRH for the four functions. |
+| Can I rebuild the strong $-23$ upper bound? | Run the [14-job strong-witness workflow](.github/workflows/strong23.yml) or follow the [87-cell replay](replay/strong23.md). | Polynomial inequalities, high-precision zero boxes from the smaller replay, nine stronger relation scans, contour counts to 80,000 and the bandwidth-20 tail detector. |
 
 The integer check uses $4p=(2u+v)^2+|D|v^2$. It enumerates nonnegative $v$ and $|2u+v|$ of the same parity up to the search limit. This covers every integral representation, including zero coordinates. A crossing can occur only at a prime. The earliest counts are 24,356 of 146,133 for $D=-23$ and 62 of 371 for $D=-83$.
 
@@ -40,11 +41,13 @@ The **selected 4.09% certificate** has a separate replay from its zero intervals
 
 A second replay calculates the projection and curvature costs from the same enclosed zeros and polynomial witnesses. Its two bounds straddle **4.0865%** and prove the same ordering. [Computation and one-sided bounds](replay/selected-scope.md#a-second-route-recomputes-the-projection-costs)
 
-### The strongest reported bounds
+<a id="the-strongest-reported-bounds"></a>
+
+### Release 26 and the recomputed upper bound
 
 For the $-23$ upper bound, the [87-cell replay](replay/strong23.md) reconstructs the pointwise polynomial bounds, finite means and projection costs from the polynomial coefficients and zero intervals. The guide identifies the frequency exclusions and tail variance needed to interpret its output as a lead frequency.
 
-The two computations of the $-23$ upper bound give approximately 3.80273837% and 3.80474830%. The two $-83$ lower bounds are approximately 4.25907824% and 4.26005317%. A common upper bound takes the maximum, and a common lower bound takes the minimum. The root verifier checks the recorded SHA-256 of all four original endpoint witnesses and does these comparisons with exact fractions. The strongest interval and the one-cut interval use different certificates. [Release 26 and four linked witness files](records/release26.json) · [Separate, reduced comparison at 4.09%](records/selected.json)
+In release 26 the two computations of the $-23$ upper bound give approximately 3.80273837% and 3.80474830%. The two $-83$ lower bounds are approximately 4.25907824% and 4.26005317%. A common upper bound takes the maximum, and a common lower bound takes the minimum. The root verifier checks the recorded SHA-256 of all four original endpoint witnesses and does these comparisons with exact fractions. [Release 26 and four linked witness files](records/release26.json) · [Separate, reduced comparison at 4.09%](records/selected.json)
 
 The underlying research archive records a clean replay of release 26, including 26 versions, 27 accepted bounds and 54 witnesses. This repository distributes the four endpoint files and a smaller, separately reproducible numerical comparison. The two numerical implementations share the explicit formula, certified zero data, FLINT/Arb and some numerical routines. Reproducing the endpoints tests implementation and transcription. Assessing the common inputs and analytic inequalities is a distinct part of reviewing this computer-assisted argument. The original full ledger is identified by its SHA-256 in the release record.
 

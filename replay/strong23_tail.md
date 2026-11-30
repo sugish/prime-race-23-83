@@ -17,7 +17,7 @@ uv run replay/strong23_tail.py all
 
 The individual targets are `moments`, `receipts`, `pairs` and `combine`. The receipts target recombines signed prime intervals and interpolation allowances from earlier computations. The pairs target reads the height-80,000 boxes, whose endpoint signs and counts have their own verifier. [Code](strong23_tail.py) · [Prime receipts](strong23_tail_receipts.py) · [Zero certification](strong23_zeros.md)
 
-To evaluate the mixed signed prime sum directly from its 25,617,272 terms, run `uv run replay/strong23_raw.py`. A successful full run checks its upper bound against the same `PRIME_CAP` consumed here. The `--check` option instead compares a short prefix with the original Green function formula. [Prime-power replay](strong23_raw.py)
+To evaluate the mixed signed prime sum directly from its 25,617,272 terms, run `uv run replay/strong23_raw.py`. A successful full run checks its upper bound against the same `PRIME_CAP` consumed here. The `--check` option compares a short prefix with the original Green function formula. [Prime-power derivation and replay](strong23_raw.md)
 
 ## What the detector bounds
 
