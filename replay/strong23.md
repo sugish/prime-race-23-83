@@ -21,3 +21,24 @@ The finite calculation returns the strict upper estimate
 $$100(1-g-\Delta+q\sqrt V+KV)<3.801577671195.$$
 
 Applying this as a percentage to the primes requires GRH for the two $-23$ functions, the zero counts, the bounded frequency-relation exclusions for these particular monomials, and the variance cap $V$. The finite command takes these inputs as given. The [original upper witness](../records/witnesses/upper23-audit.json) uses its own projection charge and reports $3.804748297350487884022329\%$.
+
+## Rebuild the inputs
+
+| What the input establishes | Reproduction guide |
+|---|---|
+| Every positive zero through 10,000 is in one of the 40,407 high-precision boxes used by the polynomials. | [Independent contour counts](zero_provenance.md) · [450-decimal signs in the low band](refined_low23.md) · [450-decimal signs in the high band](refined23.md) |
+| The constant terms computed by the moment program are the true time averages for these monomials. | [Relation lemma and its nine exhaustive searches](strong23_relations.md). The quartic search allows four additional terms at head degree 1,014. The sextic search treats the specific inner and outer supports at degree 1,016. |
+| The pairs subtracted in the variance estimate consist of distinct zeros above 10,000. | [Endpoint signs and contour counts through 80,000](strong23_zeros.md). The positive lists have 147,536 Dirichlet and 255,148 dihedral ordinates. |
+| The variance bound includes the infinitely many zeros above 80,000, including possible common or repeated ordinates. | [Bandwidth-20 detector, signed prime-power correction and positive pair subtraction](strong23_tail.md). The pair sum uses 843,074,428 unordered pairs. |
+| The polynomial inequality applies at ties and passes from the actual residual to the strict prime lead. | [Proposition and proof](strong23-transfer.md). |
+
+## Compare with the recomputed lower bound
+
+For the other discriminant run `uv run replay/selected_full.py`. Its lower bound rounds down to $4.086941157160\%$. Under GRH for the four indicated $L$-functions, the two one-sided bounds give
+
+$$
+100\bigl(\liminf_{X\to\infty} d_{-83}(X)-\limsup_{X\to\infty}d_{-23}(X)\bigr)
+> 0.285363485965.
+$$
+
+The separation is in percentage points. The strict sign follows from the upward rounding in the $-23$ command. The [reported gap of 0.454329938941974452977671 percentage points](../README.md#the-comparison) uses a different $-83$ witness. [Derivation of the recomputed lower bound](selected-transfer.md)

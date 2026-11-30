@@ -1,0 +1,87 @@
+name: Recompute the strong conductor-23 upper bound
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Choose all checks or a single part of the certificate
+        type: choice
+        required: true
+        default: all
+        options: [all, endpoint, zeros, relations, tail, prime-powers]
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  endpoint:
+    name: Finite inequalities, moments and density endpoint
+    if: inputs.suite == 'all' || inputs.suite == 'endpoint'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - &checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - &dependencies
+        name: Install the numerical dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/strong23"
+          "$RUNNER_TEMP/strong23/bin/python" -m pip install --only-binary=:all: python-flint==0.9.0 'numpy>=2,<3'
+          echo "$RUNNER_TEMP/strong23/bin" >> "$GITHUB_PATH"
+      - run: python -B replay/strong23.py --part all
+
+  zeros:
+    name: Zero signs and contour count through 80,000 (${{ matrix.family }})
+    if: inputs.suite == 'all' || inputs.suite == 'zeros'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [chi, f]
+    steps:
+      - *checkout
+      - *dependencies
+      - run: python -B replay/strong23_zeros.py --family "${{ matrix.family }}" --height 80000
+
+  relations:
+    name: ${{ matrix.mode }} relations, cover ${{ matrix.cover }}
+    if: inputs.suite == 'all' || inputs.suite == 'relations'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [quartic, sextic]
+        cover: [0, 1, 2, 3, 4]
+        exclude:
+          - mode: sextic
+            cover: 4
+    steps:
+      - *checkout
+      - *dependencies
+      - run: python -B replay/strong23_relations.py "${{ matrix.mode }}" --cover "${{ matrix.cover }}"
+
+  tail:
+    name: BW20 tail moments, pair saving and variance
+    if: inputs.suite == 'all' || inputs.suite == 'tail'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - *checkout
+      - *dependencies
+      - run: python -B replay/strong23_tail.py all
+
+  prime-powers:
+    name: Rebuild the BW20 signed prime-power correction
+    if: inputs.suite == 'all' || inputs.suite == 'prime-powers'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - *checkout
+      - *dependencies
+      - run: python -B replay/strong23_raw.py --jobs 2
