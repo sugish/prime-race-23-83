@@ -1,6 +1,6 @@
 # Which quadratic form exceeds its one-sixth share more often?
 
-[Japanese summary](README.ja.md) · [Verification guide](VERIFICATION.md) · [Lean proofs](lean/README.md)
+[Verification guide](VERIFICATION.md) · [Lean proofs](lean/README.md)
 
 Each of the forms $u^2+uv+6v^2$ and $u^2+uv+21v^2$ represents one sixth of all primes in the limit. The second form first exceeds that share at 2,539, when it represents 62 of the first 371 primes. The first form takes until 1,959,241, when it represents 24,356 of the first 146,133. Does the second form also spend more time ahead in the long run?
 
@@ -68,3 +68,5 @@ lean SelectedOrder.lean
 The first file checks, in the kernel, the direction of each rational endpoint and the exact positive gap in the table. The second checks a smaller certificate whose bounds lie on opposite sides of 4.09%. The analytic passage from prime counts to these endpoints uses the explicit formula, zero data and interval computations outside Lean. The separate mathlib proof verifies the first strict lead for $-83$ at 2,539 by finite arithmetic, including every earlier integer. [Finite Lean proof](lean/finite/First83.lean) · [Verification instructions and scope](VERIFICATION.md)
 
 Independent checks of the analytic argument and the numerical inputs are welcome. Two places where a second calculation matters are the treatment of repeated zero ordinates in the infinite tail and the polynomial inequality at a tie. An issue identifying the equation, input interval or command you checked would make a discrepancy reproducible.
+
+[Japanese summary](README.ja.md)
