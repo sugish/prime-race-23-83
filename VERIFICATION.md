@@ -1,6 +1,6 @@
 # How to check the comparison
 
-[English overview](README.md) · [Japanese summary](README.ja.md)
+[Research paper, Theorem 1.1 and Sections 2–5](paper/lead-densities.pdf) · [English overview](README.md) · [Japanese summary](README.ja.md)
 
 ### Reproducing the two rows
 

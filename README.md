@@ -2,6 +2,8 @@
 
 The forms $u^2+uv+6v^2$ (discriminant $-23$) and $u^2+uv+21v^2$ ($-83$) each represent one sixth of the primes in the limit. **Assuming GRH for four $L$-functions, the lower logarithmic density of times when the second form exceeds that share is strictly greater than the upper logarithmic density for the first.** For each discriminant the hypothesis applies to the quadratic Dirichlet and weight-one dihedral $L$-functions. The comparison requires neither linear independence of zero ordinates nor the existence of either limiting lead density.
 
+**Research paper.** Hiroki Sugishita, *Logarithmic lead densities for the principal forms of discriminants −23 and −83* (1 December 2026). Theorem 1.1 separates the two densities by **more than 0.285363485965 percentage points** using publicly reproducible endpoints. Sections 2–4 give the arithmetic reduction, the transfer to strict lead events and the numerical certificate. [Read or cite the fixed PDF](https://github.com/sugish/prime-race-23-83/blob/746d12ce24eb9d9266055c9e133c4820f3409e46/paper/lead-densities.pdf) · [LaTeX sources](paper/) · [Reproduce both endpoints](VERIFICATION.md#reproducing-the-two-rows)
+
 ## The comparison
 
 The gap is the lower logarithmic lead density for $-83$ minus the upper logarithmic lead density for $-23$, in percentage points. Both bounds below assume the four GRH hypotheses above. Run the commands from the repository root with Python 3.11 or later. The two `uv` commands install their declared interval-arithmetic dependency.
