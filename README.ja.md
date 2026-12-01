@@ -2,7 +2,7 @@
 
 $u^2+uv+6v^2$（判別式 $-23$）と $u^2+uv+21v^2$（$-83$）で表せる素数は、それぞれ極限で全素数の6分の1を占めます。**四つの $L$ 関数に一般化リーマン予想（GRH）を仮定すると、6分の1を厳密に超えている時間の下側対数密度が、後者では前者の上側対数密度より大きくなります。** 仮定するのは各判別式の二次ディリクレ $L$ 関数と重さ1の二面体型 $L$ 関数の GRH です。零点の虚部の線形独立性も、どちらかの先行割合が極限に収束することも仮定しません。[English](README.md)
 
-**英文研究稿**　Hiroki Sugishita, *Logarithmic lead densities for the principal forms of discriminants −23 and −83*（2026年12月1日）。定理1.1は公開入力から再計算できる端点を用いて、二つの先行割合に **0.285363485965ポイントを超える差** があることを示します。第2〜4節で算術的な還元、同点を含む厳密な先行条件への移行、数値証明を順に読めます。[閲覧・引用用の固定版PDF](https://github.com/sugish/prime-race-23-83/blob/746d12ce24eb9d9266055c9e133c4820f3409e46/paper/lead-densities.pdf)・[LaTeXソース](paper/)・[両端点の再計算手順](VERIFICATION.md#reproducing-the-two-rows)
+**英文研究稿**　Hiroki Sugishita, *Logarithmic lead densities for the principal forms of discriminants −23 and −83*（2026年12月1日）。定理1.1は公開入力から再計算できる端点を用いて、二つの先行割合に **0.285363485965ポイントを超える差** があることを示します。第2〜4節で算術的な還元、同点を含む厳密な先行条件への移行、数値証明を順に読めます。[閲覧・引用用の固定版PDF](https://github.com/sugish/prime-race-23-83/blob/183cf3d4cb0bafd6ed4c79008a9eb1a61757626a/paper/lead-densities.pdf)・[LaTeXソース](paper/)・[両端点の再計算手順](VERIFICATION.md#reproducing-the-two-rows)
 
 ## 先行割合の比較
 
