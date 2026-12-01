@@ -33,6 +33,7 @@ def release26():
     gap = Q(summary["lower83_percent"]) - Q(summary["upper23_percent"])
     require(gap == Q(summary["certified_separation_percentage_points"]) > 0, "incorrect gap")
     print("Release 26 (percent):", summary["upper23_percent"], "<", summary["lower83_percent"])
+    print("Release 26 gap (percentage points): >=", summary["certified_separation_percentage_points"])
 
 
 def selected():

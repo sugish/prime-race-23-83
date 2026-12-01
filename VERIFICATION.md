@@ -2,6 +2,26 @@
 
 [English overview](README.md) · [Japanese summary](README.ja.md)
 
+### Reproducing the two rows
+
+**Archived witnesses.** Run `python verify.py` from the root. It authenticates the four files listed in `records/release26.json`, takes the larger of the two upper endpoints and the smaller of the two lower endpoints, and checks their difference as a rational number. The comparison uses the archived numerical work behind those files. The following lines identify this row among the other checks in the same command. [Fixed release-26 inputs](https://github.com/sugish/prime-race-23-83/blob/7fa1ba2ba72d5f88b160e985c61bcb4ec34ee0b1/records/release26.json)
+
+~~~text
+Release 26 (percent): 3.804748297350487884022329 < 4.259078236292462337
+Release 26 gap (percentage points): >= 0.454329938941974452977671
+~~~
+
+**Public recalculation.** The two commands below run the finite endpoint calculations using the distributed inputs and python-flint 0.9.0. Each reads input files relative to its own location. Run them from the repository root.
+
+| Command | Inputs | Line to read |
+|---|---|---|
+| `uv run replay/strong23.py` | `replay/strong23-data.zip` for the polynomial and 87 replacements, `replay/selected-finite-data.zip` and `replay/relations_high23_data.zip` for the zero enclosures. | The last line reads `strict -23 upper < 3.801577671195%` |
+| `uv run replay/selected_full.py` | `records/selected.json`, `replay/selected-finite-data.zip`, `replay/bulk-data.zip` and the referenced files in `replay/evidence/old-work/race-three-high/`. | The `D=-83` block reads `outward percentage bound = 4.086941157160` |
+
+Subtracting the rounded upper endpoint from the rounded lower endpoint gives `4.086941157160 − 3.801577671195 = 0.285363485965` percentage points. The strict upper inequality for $-23$ makes the density gap strictly larger than this difference. The final line of `selected_full.py` compares its *own* two endpoints to 4.0865%. [Published endpoint calculation](https://github.com/sugish/prime-race-23-83/blob/7fa1ba2ba72d5f88b160e985c61bcb4ec34ee0b1/replay/strong23.md#compare-with-the-recomputed-lower-bound)
+
+The numerical commands take zero enclosures, frequency-relation checks and tail bounds as inputs. To audit those inputs and the analytic transfer under the four GRH hypotheses, follow the [strong upper guide](replay/strong23.md#rebuild-the-inputs) and the [selected lower guide](replay/selected-scope.md). The Linux logs record the 14 strong-upper jobs at [`117d651`](https://github.com/sugish/prime-race-23-83/actions/runs/46363438016) and the root verifier and selected endpoint replay at [`0135230`](https://github.com/sugish/prime-race-23-83/actions/runs/46420171949).
+
 ### Choose a check
 
 | Question | From a fresh clone | What the check uses |

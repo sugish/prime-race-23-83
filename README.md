@@ -4,14 +4,16 @@ The forms $u^2+uv+6v^2$ (discriminant $-23$) and $u^2+uv+21v^2$ ($-83$) each rep
 
 ## The comparison
 
-| Numerical evidence | Lower bound on the gap (percentage points) | What you can check |
-|---|---:|---|
-| Four archived endpoint witnesses | $\ge 0.454329938941974452977671$ | Verify the four file hashes and the exact subtraction of the upper endpoint for $-23$ from the lower endpoint for $-83$. [Fixed record](https://github.com/sugish/prime-race-23-83/blob/7fa1ba2ba72d5f88b160e985c61bcb4ec34ee0b1/records/release26.json) |
-| Recalculation from the public inputs | $>0.285363485965$ | Rebuild the 87-cell upper bound for $-23$ and a different lower bound for $-83$ from the polynomial and zero data. [Fixed calculation and exact endpoints](https://github.com/sugish/prime-race-23-83/blob/7fa1ba2ba72d5f88b160e985c61bcb4ec34ee0b1/replay/strong23.md#compare-with-the-recomputed-lower-bound) |
+The gap is the lower logarithmic lead density for $-83$ minus the upper logarithmic lead density for $-23$, in percentage points. Both bounds below assume the four GRH hypotheses above. Run the commands from the repository root with Python 3.11 or later. The two `uv` commands install their declared interval-arithmetic dependency.
 
-The first row uses version 26 of the numerical witness ledger. The repository supplies its four endpoint files and records the hash of the full ledger. The public recalculation uses a stronger upper bound for $-23$ together with a smaller lower bound for $-83$. Both rows use the same four GRH assumptions. [Scope of the two calculations](VERIFICATION.md#release-26-and-the-recomputed-upper-bound)
+| Calculation and commands | Upper bound for $-23$ (%) | Lower bound for $-83$ (%) | Gap (percentage points) |
+|---|---:|---:|---:|
+| [Check four archived witnesses](records/release26.json)<br>`python verify.py` | $\le 3.804748297350487884022329$ | $\ge 4.259078236292462337$ | $\ge 0.454329938941974452977671$ |
+| [Recompute the two endpoints](replay/strong23.md#compare-with-the-recomputed-lower-bound)<br>`uv run replay/strong23.py`<br>`uv run replay/selected_full.py` | $<3.801577671195$ | $\ge 4.086941157160$ | $>0.285363485965$ |
 
-![Archived bounds on the logarithmic lead densities. The upper bound for −23 lies below 3.805%, and the lower bound for −83 exceeds 4.259%.](figures/density-bounds.png)
+![Both comparisons on one percentage scale. The archived upper and lower bounds are about 3.80475% and 4.25908%. The recomputed bounds are about 3.80158% and 4.08694%. Each left-pointing arrow is an upper bound for −23 and each right-pointing arrow a lower bound for −83.](figures/density-bounds.png)
+
+The first command checks the hashes of the four archived endpoint files and prints their conservative gap. In the second row, take the strict upper bound from the last line of `strong23.py` and the outward percentage bound in the **`D=-83`** block of `selected_full.py`. The smaller lower bound for $-83$ accounts for the smaller gap, even though the upper bound for $-23$ improves. [Inputs, expected output and CI logs](VERIFICATION.md#reproducing-the-two-rows)
 
 ## Research contribution
 
