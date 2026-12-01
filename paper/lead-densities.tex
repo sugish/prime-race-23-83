@@ -1,0 +1,336 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Logarithmic lead densities for the principal forms of discriminants -23 and -83},pdfauthor={Hiroki Sugishita}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\src}[2]{\href{https://github.com/sugish/prime-race-23-83/blob/7b23b7cfa5b1bbaa240dcebc8ed4af8c085dddb0/#1}{#2}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\setlength{\emergencystretch}{1em}
+\title{Logarithmic lead densities for the principal forms\\of discriminants \texorpdfstring{\(-23\) and \(-83\)}{-23 and -83}}
+\author{Hiroki Sugishita\\{\small Forcus, Inc.}\\{\small\href{mailto:sugishita@forcus.inc}{sugishita@forcus.inc}}}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The forms \(u^2+uv+6v^2\) and \(u^2+uv+21v^2\) each represent one sixth
+of the primes in the limit. We compare the logarithmic proportions of
+time during which each form strictly exceeds this share. Assuming GRH for the
+quadratic Dirichlet and weight-one dihedral \(L\)-functions of each
+discriminant, the lower lead density for \(-83\) exceeds the upper lead
+density for \(-23\) by more than \(0.285363485965\) percentage points.
+The proof combines polynomial minorants valid at a tie, bounded
+nonresonance checks and a mean-square estimate for the omitted zeros.
+It allows arbitrary relations outside the degrees tested and allows
+either lead density to have distinct upper and lower limits.
+\end{abstract}
+\noindent{\small\emph{2020 Mathematics Subject Classification.}
+11N13, 11R42, 11Y35.\\
+\emph{Keywords.} Chebyshev bias, quadratic forms, Artin \(L\)-functions,
+logarithmic density.}
+
+\section{Two fields at a common threshold}
+For \(D=-23,-83\), write \(A_D(x)\) for the number of primes \(p\le x\)
+represented by \(u^2+uv+(1-D)v^2/4\), counting each prime once.
+Write \(\pi(x)\) for the number of primes up to \(x\) and put
+\[
+ d_D(X)=\frac{1}{\log X}\int_2^X\ind_{\{6A_D(x)>\pi(x)\}}\frac{dx}{x}.
+\]
+An interval during which the counts are tied contributes zero. We compare
+the two forms' frequencies of exceeding their own main terms. This
+permits the two lead events to occur at different values of \(x\).
+
+Let \(K_D=\mathbb Q(\sqrt D)\), let \(\chi_D\) be its quadratic character,
+and let \(\tau_D\) be the real two-dimensional representation induced
+from either nontrivial class group character of \(K_D\).
+\begin{theorem}\label{thm:main}
+Assume GRH for \(L(s,\chi_D)\) and \(L(s,\tau_D)\) for both \(D=-23,-83\).
+Then
+\begin{align*}
+100\limsup_{X\to\infty} d_{-23}(X)&<3.801577671195,\\
+100\liminf_{X\to\infty} d_{-83}(X)&\ge 4.086941157160.
+\end{align*}
+In particular the difference between the latter lower density and the
+former upper density exceeds \(0.285363485965\) percentage points.
+\end{theorem}
+
+Ng studies prime races for these same two \(S_3\)-extensions. His
+class-versus-all formulation provides the setting for the one-sixth
+threshold, while the numerical comparisons in his \S5.4.4 are between
+classes within each extension \cite{ng}. Ditchen compares the counts
+for principal forms in two different fields directly, under GRH and
+linear independence \cite[\S3.3]{ditchen}. Here the comparison is
+between two marginal frequencies relative to \(\pi(x)/6\).
+Fiorilli and Jouve relate
+Chebotarev biases in families to class functions and the zeros of Artin
+\(L\)-functions \cite{fj}. Our comparison concerns the strict inequalities
+at a shared threshold in two specified fields. We do not impose linear
+independence of the zero ordinates. To separate the endpoints we use
+particular finite Fourier polynomials for which only bounded-degree
+relations matter. The signs of the remaining waves are charged against
+their mean square. This makes it possible to handle ties without a
+continuity hypothesis on the limiting distribution.
+
+\section{Arithmetic and mean-square approximation}\label{sec:arithmetic}
+The reduced primitive positive forms are \((1,1,6),(2,\pm1,3)\) for
+\(-23\), and \((1,1,21),(3,\pm1,7)\) for \(-83\).
+Thus each class group is cyclic of order three. Complex conjugation
+acts by inversion, so the Hilbert class field of \(K_D\) is an
+\(S_3\)-extension of \(\mathbb Q\). By the Artin map a rational prime
+unramified in this extension is represented by the principal form
+precisely when it splits completely. Chebotarev gives main proportion
+\(1/6\). On the identity, a transposition and a three-cycle, respectively,
+the characters \(\chi_D,\tau_D\) have values \((1,-1,1)\) and
+\((2,0,-1)\). In particular
+\(6\ind_{\{g=1\}}-1=\chi_D(g)+2\tau_D(g)\).
+The one ramified rational prime only changes \(A_D(x)-\pi(x)/6\) by a
+bounded term when it is replaced by the corresponding character sum.
+
+Put \(E_D(y)=ye^{-y/2}(A_D(e^y)-\pi(e^y)/6)\) and define
+\[
+ M_Y f=Y^{-1}\int_{\log 2}^{Y} f(y)\,dy,\qquad
+ \norm{f}_2^2=\limsup_{Y\to\infty}M_Y|f|^2.
+\]
+When \(M_Y f\) converges, write \(Mf\) for its limit. For a positive
+zero ordinate \(\gamma\), set
+\(\mu_\gamma=m_{\chi_D}(\gamma)+2m_{\tau_D}(\gamma)\), using the
+multiplicity of each factor at the same ordinate, and define
+\[
+ w_\gamma(y)=\frac{\mu_\gamma}{3}
+  \operatorname{Re}\frac{e^{i\gamma y}}{1/2+i\gamma},\qquad
+ F_H(y)=-\frac12-\sum_{0<\gamma\le H}w_\gamma(y).
+\]
+Sums indexed by \(\gamma\) count each distinct positive ordinate once.
+\begin{proposition}\label{prop:trunc}
+Under the hypotheses of Theorem~\ref{thm:main},
+\(\norm{E_D-F_H}_2^2\ll_D \log^2(2H)/H\).
+\end{proposition}
+\begin{proof}
+The two nontrivial factors are a primitive quadratic Dirichlet function
+and the Hecke function of a finite order class group character, equivalently
+the dihedral Artin function. Their completed functions have order one
+and satisfy the self-dual functional equations. The unramified local
+parameters have modulus one. For the squared local parameters the
+characters at \(g^2\) are \(1\) and \(1-\chi_D(g)+\tau_D(g)\).
+Up to the ramified factor the associated Euler products are
+\(\zeta(s)\) and \(\zeta(s)L(s,\tau_D)/L(s,\chi_D)\).
+Both have a simple pole at \(1\) and are nonvanishing on the rest of
+the line \(\operatorname{Re}s=1\). These properties give the inputs of
+Devin's analytic \(L\)-function framework \cite[Definition 1.1]{devin}.
+
+In the normalized prime sum the square correction for each character
+is its negative average at \(g^2\). These two averages are both one, so
+the weighted correction is \(-(1+2)/6=-1/2\).
+There is no central zero. The symmetric argument-principle counts up to
+height 14, divided by two, are \(7,6,9,9\) in order
+\(\chi_{-23},\tau_{-23},\chi_{-83},\tau_{-83}\).
+This many disjoint positive-height sign changes in each series and their
+conjugates exhaust the count with multiplicity
+(Section~\ref{sec:certificates}). Under GRH, the truncated explicit
+formula in \cite[Proposition 4.5, equations (4)--(5)]{devin} supplies the
+indicated mean-square error for the weighted prime powers. The
+prime-square subtraction and partial summation in
+\cite[Lemma 4.7 and equations (10)--(11)]{devin} give the unweighted prime
+sum. Conjugate zeros contribute the two real parts, and the character
+weights \(1/6,2/6\) give the factor \(\mu_\gamma/3\). The ramified term
+has zero seminorm. Combining the two fixed-conductor estimates proves
+the proposition.
+\end{proof}
+
+\section{Transferring polynomial estimates to strict prime leads}
+Use \(\sigma=-1\) at \(D=-23\) and \(\sigma=+1\) at \(D=-83\).
+Let \(S=\sigma E_D\), and \(X=\sigma F_T\), with \(T=10000\) and \(1500\)
+respectively. Thus a lower bound on the time for which \(S>0\) gives
+a lower bound on the negative side for \(-23\) and on the positive side
+for \(-83\).
+
+\begin{lemma}\label{lem:minor}
+Suppose \(P,Q,C\) are real finite trigonometric polynomials, \(C\ge0\),
+and
+\begin{equation}\label{eq:point}
+ P(y)+Q(y)u-C(y)u^2\ \le\ \ind_{\{X(y)+u>0\}}
+ \quad(y,u\in\mathbb R).
+\end{equation}
+Put \(r_H=\sigma(F_H-F_T)\) for \(H>T\). Then
+\[
+ \liminf_{Y\to\infty} M_Y\ind_{\{S>0\}}
+ \ \ge\ \lim_{H\to\infty} M(P+Qr_H-Cr_H^2).
+\]
+\end{lemma}
+\begin{proof}
+Insert the actual residual \(r=S-X\) in \eqref{eq:point} first. This
+includes \(r=-X\), where the right side is zero.
+By Proposition~\ref{prop:trunc}, \(\epsilon_H=\norm{r-r_H}_2\to0\)
+and the seminorms of the truncated tails are bounded. The linear
+replacement in the mean costs at most \(\norm{Q}_\infty\epsilon_H\).
+The quadratic replacement costs at most
+\(\norm{C}_\infty\epsilon_H(\norm r_2+\norm{r_H}_2)\) by
+Cauchy--Schwarz. At fixed \(H\) every finite trigonometric polynomial has
+a mean, obtained by keeping exactly the terms of total frequency zero.
+The two replacement bounds make these means Cauchy as \(H\to\infty\)
+and prove the assertion.
+\end{proof}
+
+The computations in Section~\ref{sec:certificates} construct such
+polynomials using nonnegative weights \(W_j\) with \(\sum W_j=1\).
+Each active cell gives \(p_j+q_j u-C_j u^2\) below the same indicator,
+with \(C_j>0\). For fixed \(X\), bounding its unrestricted maximum by
+one controls the open positive branch. On \(u\le-X\) its maximum is at
+the vertex if \(q_j+2C_jX\le0\), and otherwise at \(-X\). Bounding that
+maximum by zero gives the required closed branch. Summing the cell
+inequalities gives \eqref{eq:point} with \(P=\sum W_jp_j\),
+\(Q=\sum W_jq_j\), \(C=\sum W_jC_j\).
+
+For \(H>L\), let \(R_H=-\sigma\sum_{L<\gamma\le H}w_\gamma\).
+Distinct physical frequencies are orthogonal under \(M\), so
+\begin{equation}\label{eq:var}
+ M(R_H^2)=\sum_{L<\gamma\le H}\frac{\mu_\gamma^2}{18(1/4+\gamma^2)}.
+\end{equation}
+A shared high ordinate contributes its grouped square in this formula.
+The following bound reduces the curvature cost. Write \(R_H=O+J\)
+as the sum of its odd and even parts as functions of \(y\). Expanding
+\(1/(1/2+i\gamma)\) shows that a wave's even coefficient is at most
+\(1/(2L)\) times its amplitude. Orthogonality yields
+\(\norm O_2\le\norm{R_H}_2\) and \(\norm J_2\le\norm{R_H}_2/(2L)\).
+If a nonnegative curvature \(C_*\) satisfies
+\(\sup_y(C_*(y)+C_*(-y))/2\le K_0\) and \(\sup C_*\le K_1\), then
+\[
+ M(C_*R_H^2)\le
+ \left(\sqrt{K_0}+\frac{\sqrt{K_1}}{2L}\right)^2 M(R_H^2).
+\]
+Indeed \(O^2\) is even and reflection preserves finite trigonometric
+means, so \(M(C_*O^2)\le K_0 M(O^2)\). Apply the triangle inequality
+to \(\sqrt{C_*}(O+J)\).
+
+\subsection{The upper bound for \texorpdfstring{\(-23\)}{-23}}
+Here \(L=T=10000\) and \(r_H=R_H\). Denote by \(\Pi_{>L}Q\) the terms
+of \(Q\) with absolute physical frequency greater than \(L\), grouping
+coincident frequencies. The remaining terms are orthogonal to \(R_H\).
+Suppose the finite computations supply
+\[
+ M(P)\ge g+\Delta,\quad \norm{\Pi_{>L}Q}_2\le q,\quad
+ M(R_H^2)\le V,\quad M(CR_H^2)\le K M(R_H^2).
+\]
+Cauchy--Schwarz gives \(M(QR_H)\ge-q\sqrt V\).
+From Lemma~\ref{lem:minor} and
+\(\ind_{\{E_D>0\}}\le1-\ind_{\{-E_D>0\}}\) we obtain
+\begin{equation}\label{eq:upper}
+ \limsup_{X'\to\infty} d_{-23}(X')\le 1-g-\Delta+q\sqrt V+KV.
+\end{equation}
+
+\subsection{The lower bound for \texorpdfstring{\(-83\)}{-83}}
+Take \(T=1500\) and \(L=5000\). Let \(B=-\sigma\sum_{T<\gamma\le L}w_\gamma\),
+so \(r_H=B+R_H\). The pointwise minorant uses degree-840 windows.
+Its linear and quadratic coefficients can be compared to degree-420
+coefficients \(Q_0,C_0\) with a total loss \(e\) in the mean.
+The finite mixed-moment tests give \(M(Q_0 B)=0\) and
+\(M(C_0B^2)=M(C_0)M(B^2)\le d\).
+Writing \(M(P)\ge g\) for this discriminant, the remaining linear term
+is \(M((Q_0-2C_0B)R_H)\), bounded in absolute value by \(\ell\)
+using frequency projections on 50 bands. A variance bound \(V\) for
+the part above \(L\) and the preceding reflection estimate yield
+\(M(C_0R_H^2)\le kV\). Thus, for \(H\ge10000\),
+\[
+ M(P+Qr_H-Cr_H^2)\ge g-d-\ell-kV-e.
+\]
+The lower-density inequality follows directly from Lemma~\ref{lem:minor},
+because here \(S=E_{-83}\).
+
+\input{certificates}
+
+\section{Endpoints and verification}\label{sec:endpoints}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For \(-23\), the strong certificate gives the following one-sided
+values in probability units:
+\begin{align*}
+ g&=0.96431552464021280543048676539047,&
+ \Delta&=343678085622906767744/10^{24},\\
+ q&=0.0196431094761652324887198,&
+ K&=26.7660650376403615304624313,\\
+ V&=371467926623/4000000000000000.
+\end{align*}
+Here \(g,\Delta\) are lower bounds, and \(q,K,V\) are upper bounds.
+The rational upper enclosure for the square root in \eqref{eq:upper}
+gives \(100(1-g-\Delta+q\sqrt V+KV)<3.801577671195\).
+The program prints the next grid point strictly above its rational upper
+bound, even if that rational lies on the decimal grid.
+
+For \(-83\), the lower quartic mean and upper middle-band diagonal are
+\[
+ g=\frac{44985063570168541321397}{10^{24}},\qquad
+ d=\frac{808601273213402947169}{10^{24}}.
+\]
+Using the following upper bounds already suffices:
+\begin{align*}
+ \ell &\le 0.0000987629456387,\\
+ kV   &\le 0.0032082875699853,\\
+ e    &\le 0.0000000002097234.
+\end{align*}
+Exact subtraction of these printed costs gives
+\[
+100(g-d-\ell-kV-e)\ge 4.0869411571607738374228.
+\]
+Subtracting the strict upper endpoint from this lower endpoint proves
+the asserted gap.
+\end{proof}
+
+\paragraph{Replaying the calculation.}
+From the root of \src{README.md}{the verification repository} \cite{data}, run
+\begin{verbatim}
+uv run replay/strong23.py
+uv run replay/selected_full.py
+\end{verbatim}
+The scripts declare Python and python-flint dependencies and authenticate
+the input packages. Read the strict upper endpoint on the last line of
+the first script and the outward percentage bound for \(D=-83\) in the
+second. That latter script also computes an upper bound for a different
+\(-23\) minorant. The \src{replay/strong23.md}{strong witness guide}
+and \src{replay/selected-scope.md}{selected witness guide} give the
+separate commands for rebuilding zero enclosures, bounded-relation
+exclusions and the detector inputs. The commands above consume those
+inputs. Their output units are percentages, so the difference is in
+percentage points.
+
+\paragraph{Historical endpoints.}
+The \src{records/release26.json}{archived endpoint ledger} gives a
+larger lower bound of \(0.4543299\) percentage points, truncated here,
+using a different pair of endpoints. The command
+\texttt{python verify.py} checks the four archived files and their
+exact rational subtraction. The public-input calculation behind
+Theorem~\ref{thm:main} uses the polynomials and the bounds in this paper.
+The \src{lean/README.md}{Lean proofs} cover rational endpoint implications
+and a separate finite first-lead computation. The analytic transfer
+and interval calculations have the scope described above.
+
+\paragraph{AI assistance.}
+OpenAI Codex assisted in developing the numerical certificates,
+software, mathematical arguments and exposition, and in preparing this
+manuscript. The fixed computational evidence, analytic inputs and
+checks are specified separately to support independent examination.
+
+\begin{thebibliography}{9}
+\bibitem{booker} A. R. Booker, \emph{Artin's conjecture, Turing's method,
+and the Riemann hypothesis}, Experiment. Math. 15 (2006), 385--407.
+\href{https://arxiv.org/abs/math/0507502}{Author's preprint}.
+\bibitem{devin} L. Devin, \emph{Chebyshev's bias for analytic \(L\)-functions},
+Math. Proc. Cambridge Philos. Soc. 169 (2020), 103--140.
+The formula and lemma numbers above follow the
+\href{https://arxiv.org/abs/1706.06394v4}{author's preprint, v4}.
+\bibitem{ditchen} J. J. Ditchen, \emph{Primes of the shape \(x^2+ny^2\).
+The Distribution on Average and Prime Number Races}, Diss. ETH no.~21502,
+ETH Z\"urich, 2013. \href{https://doi.org/10.3929/ethz-a-010138958}{Thesis}.
+\bibitem{fj} D. Fiorilli and F. Jouve, \emph{Distribution of Frobenius
+elements in families of Galois extensions}, J. Inst. Math. Jussieu
+23 (2024), 1169--1258. \href{https://arxiv.org/abs/2001.05428}{Author version}.
+\bibitem{ng} N. C. Ng, \emph{Limiting distributions and zeros of Artin
+\(L\)-functions}, Ph.D. thesis, University of British Columbia, 2000.
+\href{https://www.cs.uleth.ca/~nathanng/RESEARCH/phd.thesis.pdf}{Author's copy}.
+\bibitem{data} H. Sugishita, \emph{Prime race for discriminants
+\(-23\) and \(-83\)}, mathematical notes, interval certificates and
+software, verification snapshot \texttt{7b23b7c} (2026).
+\src{VERIFICATION.md}{Sources and verification guide}.
+\end{thebibliography}
+\end{document}

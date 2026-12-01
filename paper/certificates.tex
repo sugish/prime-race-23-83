@@ -1,0 +1,240 @@
+\section{Construction and verification of the numerical bounds}
+\label{sec:certificates}
+
+We describe the finite calculations entering the two one-sided estimates.
+All numerical inequalities used below are outward bounds. The polynomial
+coefficients specify witnesses and can be chosen in advance of any proof
+of their pointwise inequalities. The input enclosures, finite frequency
+checks and bounds for the infinite spectrum require separate verification.
+The scripts named below are in the \texttt{replay/} directory.
+
+\subsection{Positive windows and a minorant valid at a tie}
+For a finite set of head waves write \(h(y)=A^{-1}\sum_j a_j
+\cos(\gamma_j y+\phi_j)\), where \(a_j>0\) is the amplitude and
+\(A=\sum_j a_j\). Thus \(-1\le h(y)\le1\). Put
+\(\alpha_k=\sin((k+1)\pi/(d+2))\), \(0\le k\le d\), and
+\[
+ J_d(v)=\frac{\left|\sum_{k=0}^d\alpha_ke^{ikv}\right|^2}
+                   {\sum_{k=0}^d\alpha_k^2},
+ \qquad N=2d+3 .
+\]
+For \(h(y)=\cos\theta\), take the \(N\) translates
+\(J_d(\theta-2\pi j/N)/N\) and add those corresponding to opposite
+indices modulo \(N\). Each resulting window \(W_j(h)\) is a nonnegative
+polynomial of degree at most \(d\) in \(h\). Their sum is one since the constant
+Fourier coefficient of \(J_d\) is one and summing over the grid kills its
+other modes. The physical phases \(\phi_j\) are those of the explicit
+formula.
+
+Each occupied window carries a polynomial \(p\), a quadratic \(q\) in
+the affinely scaled finite field, and a positive constant \(C\). Empty
+windows carry zeros. At a given value of the finite field \(X\), set
+\[
+ U=p+q^2/(4C),\qquad U_{\partial}=p-qX-CX^2 .
+\]
+The unrestricted maximum of \(p+qu-Cu^2\) is \(U\). On the closed
+half-line \(u\le-X\) it is \(U\) if \(q+2CX\le0\) and \(U_{\partial}\) otherwise.
+It suffices to bound the unrestricted maximum by one and the second
+maximum by zero. In particular the nonwinning branch includes \(u=-X\).
+A polynomial on a box is bounded above by its largest Bernstein
+coefficient there. Exact rational subdivision therefore gives a uniform
+upper bound on any excess in these tests, which is subtracted from \(p\).
+Multiplying the certified inequalities by \(W_j\) and summing gives
+\[
+ P(y)+Q(y)u-C(y)u^2\ \le\ {\bf1}_{\{X(y)+u>0\}}
+ \quad\text{for every real }u .
+\]
+
+For \(-23\), \(X\) contains the drift and all 40,407 waves through height
+10,000. The degree-1010 windows use the 80 largest amplitudes. Let \(Z\)
+contain the drift, these 80 waves and the next 1,300. The difference
+\(|X-Z|\) is bounded by the sum of the remaining 39,027 amplitudes.
+In 87 windows a bivariate polynomial, in the scaled variables
+\(x=(X-c_j)/s_j\) and \(z=(Z-c_j)/s_j\), replaces the original quartic.
+Its support consists of monomials of total degree at most four together
+with \(z^5,z^6,xz^4\). The original \(q,C\) are kept. The restriction on
+\(|X-Z|\) shrinks the domain on which the inequalities must be certified.
+The rational strip calculation covers 205,121 boxes, to depth 44;
+the quartic repair visits 81,166 Bernstein nodes.
+For \(-83\), \(X\) consists of the drift and the waves through height
+1,500, the head has 120 waves, and the degree-840 windows carry quartics
+in \(x\). Their repair visits 26,412 nodes. The coarser degree-420
+windows used to bound the residual are treated below.
+
+\subsection{Which frequency relations must be excluded?}
+An average of a finite Laurent polynomial keeps exactly those characters
+whose physical frequency vanishes. For the needed monomials one proves
+that a zero physical frequency forces the formal exponent vector to
+vanish, after collecting repeated ordinates and cancelling opposite
+signs. The table gives the allowed head \(\ell^1\) norm and external
+support. At \(-23\), \(\mathcal U,\mathcal V\) denote the groups of 1,300 and 39,027
+external waves above. At \(-83\), \(A_0\) denotes the 5,196 non-head
+waves below 1,500, and \(B_0\) the 15,274 waves from 1,500 to 5,000.
+\[
+\begin{array}{ccl}
+ D & \text{head budget} & \text{external factors, counted with multiplicity}\\
+ \hline
+ -23&1014& \text{at most four from }\mathcal U\cup\mathcal V\\
+ -23&1016& \text{at most six from }\mathcal U\\
+ -23&1016& \text{one from }\mathcal V\text{ and at most four from }\mathcal U\\
+ -23&1016& \text{two from }\mathcal V\text{ and at most two from }\mathcal U\\[2pt]
+ -83&844 & \text{at most two from }A_0\cup B_0\\
+ -83&844 & \text{at most four from }A_0\\
+ -83&842 & \text{one from }B_0\text{ and at most two from }A_0
+\end{array}
+\]
+For example, \(z^6\) uses only head and auxiliary waves; an \(xz^4\)
+term containing a wave from \(\mathcal V\) uses at most four auxiliary factors.
+The budgets also cover the retained polynomials whose squares are used
+for projection norms. No comparison between frequencies from different
+discriminants is needed.
+
+The narrow ordinates are enclosed in intervals \((t_i\pm1)/Q_*\) with
+integer \(t_i\), where \(Q_*=10^{450}\) at \(-23\) and \(10^{650}\)
+at \(-83\). Their endpoints have opposite signs for a real Hardy
+function. Disjointness and agreement with a separate argument-principle
+count, with multiplicities, establish completeness in the ranges used.
+At height 10,000 the positive counts for the quadratic and dihedral
+factors are \(15{,}132,25{,}275\) at \(-23\) and \(17{,}175,27{,}317\)
+at \(-83\). At \(-83\) the narrow refinements are needed only through
+5,000. The zero counts and sign checks share the underlying theta
+integrals.
+
+Here is the integer principle used in the relation searches. If the
+head budget is \(b\) and there are at most \(k\) external factors, an
+exact relation would have an integer tick sum of absolute value at most
+\(b+k\). For each selected integer multiplier \(m\), let \(P_m\) be the
+maximum absolute centered residue of the head ticks \(mt_i\bmod Q_*\).
+The external signed sum of multiplied ticks must then lie within
+\(bP_m+(b+k)|m|\) of \(Q_*\mathbb Z\). In the head-only case the
+residue equations lift to integer equations using the strict bound on
+the residues; a rank check modulo a prime shows that they have trivial
+kernel. For the external factors the programs enumerate signed words,
+permitting repetitions, and compare pairs of words whose differences
+exhaust the indicated supports. Outward grid tolerances preserve every
+candidate that could satisfy all the modular inequalities. At \(-23\)
+the five quartic and four sextic searches respectively test 769,759,044
+and 572,220,958 candidate pairs, counted across the searches, leaving
+none unresolved. At \(-83\) the corresponding checks are
+\texttt{selected\_relations.py} and \texttt{relations\_full83.py}.
+
+For the resulting constant terms, the moment of order \(2j\) of the
+normalized head is
+\[
+ (2j)!\,[t^{2j}]\prod_i\left(\sum_{h=0}^{j}
+          \frac{(a_i t/(2A))^{2h}}{(h!)^2}\right).
+\]
+This follows by expanding powers of the cosine on each circle. Odd
+moments vanish. The Chebyshev recurrence converts these moments into
+window integrals, and binomial expansion adds the drift and the
+external waves. Only products covered by the relation checks are
+integrated this way. At \(-23\) the 87 gains are individually rounded
+down on the \(10^{-24}\) grid. Each gain is measured against the
+unrepaired quartic, so adding it to the repaired mean gives a lower
+bound. Section~\ref{sec:endpoints} records the resulting gain and both
+repaired quartic means.
+
+\subsection{Residual projections}
+For \(-23\), the linear term is bounded using the part of \(Q\) supported
+on physical frequencies of absolute value greater than 10,000. Write
+the external cosine sum as \(U_0\). The quadratic dependence on \(X\)
+expresses \(Q\) as three head polynomials multiplying \(1,U_0\) and
+\(U_0^2-M(U_0^2)\). Retain head Chebyshev degrees through 422, and bound
+the discarded series by the sums of absolute coefficients times the
+enclosed suprema of the three factors. In each retained term, a signed
+external frequency shifts the cutoff for its head polynomial.
+Orthogonality of distinct external signatures follows from the four-factor
+relation check. For a head field \(f\), a polynomial of degree \(k\) in
+the head has frequency support at most \(k\max_i\gamma_i\). Its squared
+approximation error in the certified moment matrix thus bounds the
+energy of the high-frequency projection of \(f\) beyond that support.
+Two further upper bounds use the derivative divided by the cutoff
+and an imaginary shift: at height \(\sigma\) the tail above \(t\) gains
+a factor \(e^{-\sigma t}\) in norm. Bounding each translated sector
+and adding the discarded uniform norm gives
+\(\|\Pi_{>10000}Q\|_2\le0.0196431094761652324887198\). Reflection of
+the physical waves bounds the quadratic coefficient charged to the
+variance by \(26.7660650376403615304624313\).
+
+For \(-83\), let \(B\) be the middle-band field between heights
+1,500 and 5,000, and let \(Q_0,C_0\) denote the degree-420 linear and
+curvature fields. The relation tests give \(M(Q_0B)=0\) and
+\(M(C_0B^2)=M(C_0)M(B^2)\). The latter is at most
+\(808601273213402947169/10^{24}\).
+For \(F=Q_0-2C_0 B\), the calculation bounds the squared projection
+energy \(e_i\) of \(F\) above each of 50 cuts, starting at 5,000 and
+ending at 10,000. Let \(v_i\) bound the corresponding band variance,
+including the final infinite band. With nondecreasing positive
+rational scales \(t_i\) and \(t_0=0\), Young's inequality on each band
+and summation by parts bound the linear charge by
+\[
+ \frac12\sum_{i=1}^{50}
+       \bigl(v_i/t_i+(t_i-t_{i-1})e_i\bigr).
+\]
+The scales are chosen by pooling adjacent bands and the final
+inequality is checked with rational numbers. The coarse-to-fine
+difference in the linear and curvature fields is charged separately:
+modes in the linear difference whose middle-band means vanish and whose
+support is below the outer cutoff make zero contribution. For the
+remaining modes their coefficient sums bound the supremum using the
+enclosed range of \(X\). Cauchy--Schwarz bounds their linear loss using
+the square root of the full residual variance; the curvature loss uses
+the variance itself.
+
+\subsection{Infinite tails and multiple ordinates}
+Put \(T_0=10{,}000\), \(w(t)=(4+t^2)^{-1}\) and
+\(R=(T_0^2+4)/(T_0^2+1/4)\). Write \(\mu_t\) for the grouped
+multiplicity in \(L_\chi L_f^2\). Let
+\(s_b(v)=\sin(bv/2)/(bv/2)\) with \(s_b(0)=1\).
+The kernel \(K\) is \(s_{17}^2\) for \(-83\), and
+\((\sum_{b=2,4,\dots,20}x_b s_b)^2\) for \(-23\), with rational
+\(x_b\) summing to one. In both cases \(K\ge0\) and \(K(0)=1\).
+Hence the diagonal of
+\[
+ D_K=\sum_{t>T_0}\mu_t w(t)\sum_{u}\mu_u K(u-t),
+\]
+where \(u\) ranges over both signs, contains \(\mu_t^2 w(t)\) even when
+multiple zeros occur at \(t\). The full high variance
+\(\sum_{t>T_0}\mu_t^2/(18(1/4+t^2))\) is bounded by \(R D_K/18\).
+For each certified pair of distinct heights \(t,u>T_0\) one may subtract
+at least \(\mu_t\mu_u(w(t)+w(u))K(t-u)/18\) from this bound. All omitted
+off-diagonal terms are nonnegative.
+
+For clarity, write \(K=\sum_b c_b s_b^2\), by product-to-sum, and
+\(a(n)=-[n^{-s}](L_\chi L_f^2)'/(L_\chi L_f^2)\).
+The triangular Fourier transform of \(s_b^2\) gives the following
+prime term of the Weil explicit formula \cite[\S3]{booker} for the translated kernel,
+after summing with weights \(\mu_t w(t)\):
+\[
+ -\frac{2}{b}\sum_{\log n<b}\frac{a(n)}{\sqrt n}
+     \left(1-\frac{\log n}{b}\right)
+      \sum_{t>T_0}\mu_t w(t)\cos(t\log n).
+\]
+The prime-power routines evaluate the full transform through the
+completed function and subtract the enclosed low-zero contribution.
+The archimedean terms use the tail mass \(\sum\mu_t w(t)\) and log
+moment \(\sum\mu_t w(t)\log(t/T_0)\). The mass follows from the
+completed logarithmic derivative at \(5/2\), after low-zero
+subtraction; the log moment is bounded by integrating the Stieltjes
+transform on the real axis. Interval quadrature and an upper bound
+for the remaining integral enclose this last operation. For the signed
+coefficients \(c_b\) both endpoints of the band estimates must be
+propagated according to their signs.
+
+For \(-83\), 1,517,020 prime powers enter the bandwidth-17 calculation.
+Subtracting the contributions of disjoint certified pairs one or two
+positions apart between 10,000 and 20,000 gives an upper bound
+\(77/500000\) for the variance above 10,000. The bands between 5,000
+and 10,000 in the preceding calculation are added using their own
+enclosed variances. For \(-23\), the bandwidth-20 calculation uses
+25,617,272 prime powers. Subtracting certified positive contributions
+of 843,074,428 unordered pairs from disjoint boxes between 10,000 and
+80,000 yields the bound \(371467926623/4000000000000000\).
+In particular the tail bound allows coincidences and repetitions
+beyond the range of the box enumeration. The raw prime sums, the
+detector bounds and the disjoint-pair corrections have separate
+replays in \texttt{selected\_raw.py}, \texttt{selected\_tail.py},
+\texttt{strong23\_raw.py} and \texttt{strong23\_tail.py}.
+The \src{replay/strong23_tail.md}{bandwidth-20 derivation} specifies the
+coefficients \(x_b\). The \src{replay/selected-scope.md}{bandwidth-17
+derivation} gives the complementary estimates at \(-83\).
