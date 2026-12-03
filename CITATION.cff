@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the following preprint when using this work."
+title: "Prime race for the principal forms of discriminants −23 and −83"
+authors:
+  - family-names: Sugishita
+    given-names: Hiroki
+repository-code: "https://github.com/sugish/prime-race-23-83"
+preferred-citation:
+  type: generic
+  authors:
+    - family-names: Sugishita
+      given-names: Hiroki
+  title: "Logarithmic lead densities for the principal forms of discriminants −23 and −83"
+  year: 2026
+  date-published: "2026-12-01"
+  publisher:
+    name: Zenodo
+  doi: "10.5281/zenodo.24745936"
+  url: "https://doi.org/10.5281/zenodo.24745936"
